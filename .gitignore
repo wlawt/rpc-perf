@@ -1,0 +1,25 @@
+# Environment & secrets (NEVER commit .env)
+.env
+.env.*
+!.env.sample
+
+# Local agent / editor state
+.claude/
+.pi/
+.vscode/
+.idea/
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local candidate runs (opt-in if you want to commit a specific run)
+runs/*
+!runs/.gitkeep
