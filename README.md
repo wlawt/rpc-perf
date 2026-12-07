@@ -37,6 +37,15 @@ Each RPC is tested across 4 pinned historical ages in `fixtures/base_mainnet.jso
    just run label=iter1-quick samples=50 rps=5
    ```
 
+### Localhost vs Remote HTTP Baselines
+
+- **Correctness** always compares against `baselines/reference/correctness.json` (transport-independent).
+- **Perf** depends on transport (remote HTTP includes WAN RTT; `localhost:8545` is loopback). Before optimizing a local node, capture an unmodified localhost baseline once:
+  ```bash
+  just baseline-local samples=1000 rps=5
+  ```
+  This writes `baselines/localhost/` (including `REPORT.md`). Once present, `just run label=iter1` automatically compares perf against `baselines/localhost/` while checking correctness against `baselines/reference/`. Override with `perf_baseline=baselines/reference` anytime.
+
 ## Repository Layout
 
 ```text

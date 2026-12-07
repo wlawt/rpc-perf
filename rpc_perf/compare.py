@@ -146,6 +146,8 @@ def compare_runs(
 
     return {
         "passed": passed,
+        "baseline_label": (base_meta or {}).get("label", baseline_dir.name),
+        "candidate_label": (cand_meta or {}).get("label", candidate_dir.name),
         "correctness_passed": correctness_passed,
         "correctness_total": correctness_total,
         "correctness_failures": correctness_failures,
@@ -164,6 +166,9 @@ def render_markdown_report(comparison: dict[str, Any]) -> str:
     status_str = "PASS" if comparison["passed"] else "FAIL"
     lines.append(f"# RPC Eval Comparison Report ({status_str})")
     lines.append("")
+    lines.append(
+        f"- **Comparison**: `{comparison.get('baseline_label', 'baseline')}` → `{comparison.get('candidate_label', 'candidate')}`"
+    )
     lines.append(
         f"- **Correctness**: {comparison['correctness_passed']}/{comparison['correctness_total']} passed"
     )

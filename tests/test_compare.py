@@ -103,3 +103,6 @@ def test_compare_warns_on_provisional_baseline_without_hard_failing_perf(tmp_pat
     md = render_markdown_report(comp)
     assert "eth_call" in md, "markdown report must include method name"
     assert "+30.0%" in md, "markdown report must include exact delta percentage"
+    assert comp["baseline_label"] == "base", "baseline_label must fall back to directory name"
+    assert comp["candidate_label"] == "cand", "candidate_label must fall back to directory name"
+    assert "`base` → `cand`" in md, "markdown report must display baseline -> candidate labels"

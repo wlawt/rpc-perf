@@ -115,8 +115,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
         )
     )
 
+    perf_baseline_dir = _resolve_perf_baseline_dir(args.perf_baseline, Path(args.reference_dir))
     comp = compare_runs(
-        baseline_dir=Path(args.reference_dir),
+        baseline_dir=perf_baseline_dir,
         candidate_dir=out_dir,
         max_regression_pct=args.max_regression_pct,
         strict_perf=args.strict_perf,
@@ -127,6 +128,48 @@ def _cmd_run(args: argparse.Namespace) -> int:
     print(report_md)
     print(f"Full run artifacts written to: {out_dir}")
     return 0 if comp["passed"] else 1
+
+
+def _resolve_perf_baseline_dir(perf_baseline: str | None, reference_dir: Path) -> Path:
+    """Pick explicit --perf-baseline, else baselines/localhost if captured, else reference_dir."""
+    if perf_baseline:
+        return Path(perf_baseline)
+    local_baseline = REPO_ROOT / "baselines" / "localhost"
+    if (local_baseline / "perf.json").exists():
+        return local_baseline
+    return reference_dir
+
+
+def _cmd_baseline_local(args: argparse.Namespace) -> int:
+    """Capture a named local perf baseline (e.g. baselines/localhost) from CANDIDATE."""
+    url = resolve_rpc_url("candidate")
+    methods = _parse_csv(args.methods) or list(ALL_METHODS)
+    ages = _parse_csv(args.ages)
+    out_dir = Path(args.output_dir) if args.output_dir else (REPO_ROOT / "baselines" / args.name)
+
+    result = asyncio.run(
+        run_suite(
+            target="candidate",
+            rpc_url=url,
+            output_dir=out_dir,
+            fixtures_path=Path(args.fixtures),
+            reference_dir=Path(args.reference_dir),
+            methods=methods,
+            ages=ages,
+            samples=args.samples,
+            max_rps=args.rps,
+            concurrency=args.concurrency,
+            timeout_s=args.timeout,
+            heavy_timeout_s=args.heavy_timeout,
+            correctness_only=False,
+            resume=args.resume,
+            label=args.name,
+        )
+    )
+    report_path = out_dir / "REPORT.md"
+    report_path.write_text(render_baseline_markdown(out_dir), encoding="utf-8")
+    print(f"Saved local baseline to {out_dir} and {report_path} ({result['meta']['finished_at_utc']})")
+    return 0
 
 
 def _cmd_compare(args: argparse.Namespace) -> int:
@@ -237,6 +280,11 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument("--reference-dir", default=str(DEFAULT_REFERENCE_DIR))
             p.add_argument("--max-regression-pct", type=float, default=15.0)
             p.add_argument("--strict-perf", action="store_true")
+            p.add_argument(
+                "--perf-baseline",
+                default=None,
+                help="Directory for perf comparison (defaults to baselines/localhost if present, else --reference-dir).",
+            )
         p.set_defaults(func=handler)
 
     p_cmp = sub.add_parser("compare", help="Compare baseline and candidate run directories.")
@@ -254,6 +302,24 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sec = sub.add_parser("check-secrets", help="Verify no .env URLs or internal domains are tracked in git.")
     p_sec.set_defaults(func=_cmd_check_secrets)
+
+    p_loc = sub.add_parser(
+        "baseline-local",
+        help="Capture a local perf baseline (default: baselines/localhost) from CANDIDATE while checking correctness against REFERENCE.",
+    )
+    p_loc.add_argument("--name", default="localhost")
+    p_loc.add_argument("--fixtures", default=str(DEFAULT_FIXTURES_PATH))
+    p_loc.add_argument("--reference-dir", default=str(DEFAULT_REFERENCE_DIR))
+    p_loc.add_argument("--output-dir", default="")
+    p_loc.add_argument("--methods", default=None, help="Comma-separated subset of RPC methods.")
+    p_loc.add_argument("--ages", default=None, help="Comma-separated subset of ages (e.g. 30d,90d).")
+    p_loc.add_argument("--samples", type=int, default=DEFAULT_SAMPLES)
+    p_loc.add_argument("--rps", type=float, default=DEFAULT_MAX_RPS)
+    p_loc.add_argument("--concurrency", type=int, default=DEFAULT_CONCURRENCY)
+    p_loc.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT_S)
+    p_loc.add_argument("--heavy-timeout", type=float, default=DEFAULT_HEAVY_TIMEOUT_S)
+    p_loc.add_argument("--resume", action="store_true")
+    p_loc.set_defaults(func=_cmd_baseline_local)
 
     return parser
 

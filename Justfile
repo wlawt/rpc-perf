@@ -20,9 +20,13 @@ reference samples="1000" rps="5" concurrency="5":
 reference-correctness rps="5":
     uv run rpc-perf reference --correctness-only --rps {{rps}}
 
-# Run CANDIDATE eval loop (correctness + perf + automatic baseline comparison)
-run label="candidate" samples="1000" rps="5" concurrency="5":
-    uv run rpc-perf run --label {{label}} --samples {{samples}} --rps {{rps}} --concurrency {{concurrency}} --resume
+# Capture unmodified local CANDIDATE perf baseline (saved to baselines/localhost/)
+baseline-local samples="1000" rps="5" concurrency="5" name="localhost":
+    uv run rpc-perf baseline-local --name {{name}} --samples {{samples}} --rps {{rps}} --concurrency {{concurrency}} --resume
+
+# Run CANDIDATE eval loop (correctness vs REFERENCE, perf vs baselines/localhost if present else REFERENCE)
+run label="candidate" samples="1000" rps="5" concurrency="5" perf_baseline="":
+    uv run rpc-perf run --label {{label}} --samples {{samples}} --rps {{rps}} --concurrency {{concurrency}} {{ if perf_baseline != "" { "--perf-baseline " + perf_baseline } else { "" } }} --resume
 
 # Quick correctness-only check against CANDIDATE
 check-correctness rps="5":
