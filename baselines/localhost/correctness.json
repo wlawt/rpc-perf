@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "target": "candidate",
+  "fixture_sha256": "707cc8626e603860f1ce1b5b126c53b5cf54afaae31302f9ea31a21ed74e8f28",
+  "results": {
+    "eth_feeHistory": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "5bbbd6ec1ab3f32b51b060f06ec47c697f6ad7628c020841594fa8b3f0286879",
+        "canonical_bytes": 535,
+        "latency_ms": 6.12
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "dc09ec83c49b2e80168f7450a3f00d85996431bbb83b7de5a41373461b40cdc4",
+        "canonical_bytes": 518,
+        "latency_ms": 5.86
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "110b840506ef3fc39ca25b32d9fdb8e66a724e9c7b88227f5906ee82c2840e21",
+        "canonical_bytes": 539,
+        "latency_ms": 5.19
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "e3f064b9d07e6f054bab25d5383d6c72312c0973bc24ddf2ed11cb3b8d635c60",
+        "canonical_bytes": 466,
+        "latency_ms": 5.85
+      }
+    },
+    "eth_getBlockByHash": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "edd9f3904a8091704c16e72741b8e9f35b53a69cf76a095de55ad00fbb81d1fe",
+        "canonical_bytes": 15271,
+        "latency_ms": 1.59
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "5a1682528d73adf2a32f3e1a836450ab1f1b188881f28e2cf02d59a8f609ab9d",
+        "canonical_bytes": 14512,
+        "latency_ms": 1.48
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "3353dde0d7ca1cc0f41f572c0fbb06102b0074fdbc0a0b93797978ebe34a887d",
+        "canonical_bytes": 29761,
+        "latency_ms": 1.84
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "2ec169db9564a6c3224518d0a04239ee3031cec7bffe261a431a26c3a1b1e9e3",
+        "canonical_bytes": 21736,
+        "latency_ms": 1.75
+      }
+    },
+    "eth_getBlockByNumber": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "edd9f3904a8091704c16e72741b8e9f35b53a69cf76a095de55ad00fbb81d1fe",
+        "canonical_bytes": 15271,
+        "latency_ms": 1.25
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "5a1682528d73adf2a32f3e1a836450ab1f1b188881f28e2cf02d59a8f609ab9d",
+        "canonical_bytes": 14512,
+        "latency_ms": 1.26
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "3353dde0d7ca1cc0f41f572c0fbb06102b0074fdbc0a0b93797978ebe34a887d",
+        "canonical_bytes": 29761,
+        "latency_ms": 1.23
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "2ec169db9564a6c3224518d0a04239ee3031cec7bffe261a431a26c3a1b1e9e3",
+        "canonical_bytes": 21736,
+        "latency_ms": 1.26
+      }
+    },
+    "eth_getBlockReceipts": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "36b82220b2de1531ef7c9ee30ebc25fbf691ac3a69e3024f339eeeca3e0d2736",
+        "canonical_bytes": 857799,
+        "latency_ms": 6.01
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "1466b36cf3d7cadf703a1e4bbffa28f4cfc75f0c80adcb6d087c0c53de99e76f",
+        "canonical_bytes": 637347,
+        "latency_ms": 4.48
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "50c0b8763fb394755c0d2470d249331b69d7887fab17135eb48b04637859a7d2",
+        "canonical_bytes": 1341165,
+        "latency_ms": 7.72
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "252eab26c89925823c77664c5a2526aca9bf31dab43b90fbaeb97ec0c143dbfa",
+        "canonical_bytes": 1552858,
+        "latency_ms": 8.61
+      }
+    },
+    "eth_getBlockTransactionCountByHash": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "48c692e26d5578a87c558f270d49b6e68396d14159e2ef8596536dbb2635c969",
+        "canonical_bytes": 6,
+        "latency_ms": 1.32
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "9f1941479225da1e9f7afa9e680490fe24b7c9800a1777661c334bbd5c18ce82",
+        "canonical_bytes": 6,
+        "latency_ms": 1.24
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b0fdea45f250979a427fe6ec5ebb4d6d2acab3f6385b20149f51c03ef1cf6778",
+        "canonical_bytes": 7,
+        "latency_ms": 1.25
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "eddb44cde306775f8145b5e46cf6ee9dd798c13720db178693a8584efc8e8f80",
+        "canonical_bytes": 7,
+        "latency_ms": 1.19
+      }
+    },
+    "eth_getBlockTransactionCountByNumber": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "48c692e26d5578a87c558f270d49b6e68396d14159e2ef8596536dbb2635c969",
+        "canonical_bytes": 6,
+        "latency_ms": 1.15
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "9f1941479225da1e9f7afa9e680490fe24b7c9800a1777661c334bbd5c18ce82",
+        "canonical_bytes": 6,
+        "latency_ms": 1.2
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b0fdea45f250979a427fe6ec5ebb4d6d2acab3f6385b20149f51c03ef1cf6778",
+        "canonical_bytes": 7,
+        "latency_ms": 1.2
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "eddb44cde306775f8145b5e46cf6ee9dd798c13720db178693a8584efc8e8f80",
+        "canonical_bytes": 7,
+        "latency_ms": 1.21
+      }
+    },
+    "eth_getBalance": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "2275cc51a2dd37eb3b6937910689de846d03b1515acdb2dd7d9c499a0eccd7f5",
+        "canonical_bytes": 19,
+        "latency_ms": 1.74
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "0d5790739734766a800b085c373dc0a2d4ae9caa8cc9fe3044528da1ba76b9f6",
+        "canonical_bytes": 20,
+        "latency_ms": 1.76
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "d0c2a665463d63e1c1bebd3490783061e0ddd525e7005ea95180f50edd4a7e29",
+        "canonical_bytes": 20,
+        "latency_ms": 1.88
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b737b43c411652e7b03bac0ee1dabf3bd7c55369bfe3acc3cfe891d20e0524b2",
+        "canonical_bytes": 18,
+        "latency_ms": 1.82
+      }
+    },
+    "eth_getStorageAt": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+        "canonical_bytes": 68,
+        "latency_ms": 1.81
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+        "canonical_bytes": 68,
+        "latency_ms": 1.58
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+        "canonical_bytes": 68,
+        "latency_ms": 1.62
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+        "canonical_bytes": 68,
+        "latency_ms": 1.31
+      }
+    },
+    "eth_getTransactionCount": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "850df984b91b21d7e3254d37057a5bfe575bc592b3bcda292996fefc5e644947",
+        "canonical_bytes": 9,
+        "latency_ms": 1.58
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b759bed0154f59c888c5c411b619df8ab773fc54388630c33531c4a84fe2c8e1",
+        "canonical_bytes": 10,
+        "latency_ms": 1.54
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "56485342801bef0a7a8741c14ff382ed14700e6271dd61f33dd8b1a59f6f58bd",
+        "canonical_bytes": 9,
+        "latency_ms": 1.6
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b93864b6926537609fddb299ce52892429488f5011eaf2acb668544b4bbaf921",
+        "canonical_bytes": 9,
+        "latency_ms": 1.58
+      }
+    },
+    "eth_getCode": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+        "canonical_bytes": 3708,
+        "latency_ms": 1.86
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+        "canonical_bytes": 3708,
+        "latency_ms": 1.69
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+        "canonical_bytes": 3708,
+        "latency_ms": 1.62
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+        "canonical_bytes": 3708,
+        "latency_ms": 1.36
+      }
+    },
+    "eth_call": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "e96ad177fc8a62e8be32bf0b8c934971c108b7926992730d94d3561d5598412e",
+        "canonical_bytes": 68,
+        "latency_ms": 5.49
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "3f450883e249b3bb451581b320201cf5e92be3bef07fa1048edc6227c3538ad9",
+        "canonical_bytes": 68,
+        "latency_ms": 2.12
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "647cbe97f3e81a2099667bf3415a1caff448ec44555cee2d28ed324a16c77683",
+        "canonical_bytes": 68,
+        "latency_ms": 2.31
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "3b759f203e7d135d62a70082bb66875cd67adf9766beafa5537a30a35de5cafa",
+        "canonical_bytes": 68,
+        "latency_ms": 2.4
+      }
+    },
+    "eth_simulateV1": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "3d6a25e3523607585f1d13afbe43ed65220fcc85253fab733d472237463c396c",
+        "canonical_bytes": 1721,
+        "latency_ms": 3.62
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "5b65becf615bd64bf299cf51859c01b40e866729deaf3536a16a8a090488d4c3",
+        "canonical_bytes": 1721,
+        "latency_ms": 2.89
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "10dc2eab67ac3a03b123850126f1219da392c89bcb1a87d769a5df9a9a883fc9",
+        "canonical_bytes": 1721,
+        "latency_ms": 2.42
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "10534bb0dab42a90d28a3180a766cb48ebea679af3dac688de9c4f78bb673365",
+        "canonical_bytes": 1701,
+        "latency_ms": 2.64
+      }
+    },
+    "eth_getTransactionByHash": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "91c976426a4d0e2155a3d73bcc686068b0936f5f412bb7422a0df995a7f70f64",
+        "canonical_bytes": 901,
+        "latency_ms": 2.29
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b3570cdf37d7ab130d24e384e91dc88d9fc4e6887582ebbe70599392c26bb6a2",
+        "canonical_bytes": 1228,
+        "latency_ms": 2.65
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "833c94de7479674559f1c9aaf409455e05308d80b1bf92f88aadd1c2a9b53f13",
+        "canonical_bytes": 904,
+        "latency_ms": 2.81
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "f4a3e59fa8245989731f7a55a55087734010981e5d54991807c0787f0d48ac56",
+        "canonical_bytes": 870,
+        "latency_ms": 2.96
+      }
+    },
+    "eth_getTransactionByBlockHashAndIndex": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "91c976426a4d0e2155a3d73bcc686068b0936f5f412bb7422a0df995a7f70f64",
+        "canonical_bytes": 901,
+        "latency_ms": 1.21
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b3570cdf37d7ab130d24e384e91dc88d9fc4e6887582ebbe70599392c26bb6a2",
+        "canonical_bytes": 1228,
+        "latency_ms": 1.24
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "833c94de7479674559f1c9aaf409455e05308d80b1bf92f88aadd1c2a9b53f13",
+        "canonical_bytes": 904,
+        "latency_ms": 1.19
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "f4a3e59fa8245989731f7a55a55087734010981e5d54991807c0787f0d48ac56",
+        "canonical_bytes": 870,
+        "latency_ms": 1.18
+      }
+    },
+    "eth_getTransactionByBlockNumberAndIndex": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "91c976426a4d0e2155a3d73bcc686068b0936f5f412bb7422a0df995a7f70f64",
+        "canonical_bytes": 901,
+        "latency_ms": 1.29
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b3570cdf37d7ab130d24e384e91dc88d9fc4e6887582ebbe70599392c26bb6a2",
+        "canonical_bytes": 1228,
+        "latency_ms": 1.2
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "833c94de7479674559f1c9aaf409455e05308d80b1bf92f88aadd1c2a9b53f13",
+        "canonical_bytes": 904,
+        "latency_ms": 1.21
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "f4a3e59fa8245989731f7a55a55087734010981e5d54991807c0787f0d48ac56",
+        "canonical_bytes": 870,
+        "latency_ms": 1.22
+      }
+    },
+    "eth_getTransactionReceipt": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "903ef565d9026113f125459ecc2bec9dabe0409b1611dfd0dffe383ab9d27caf",
+        "canonical_bytes": 3481,
+        "latency_ms": 1.51
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "2a1f13dbe1fd47a5c0c19f59653004ebdefff37b7f7d927be0fe665f8f16e597",
+        "canonical_bytes": 3353,
+        "latency_ms": 1.77
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "08b8b6b0592bfb3d4684c3a581b12d94cb6182fc78fc5604734835db23e5dd2e",
+        "canonical_bytes": 3354,
+        "latency_ms": 1.67
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "04c0113f8c6306334c92a4c8895a1c3cdba8dc535ecea1f4db2c107d43a13679",
+        "canonical_bytes": 1140,
+        "latency_ms": 1.53
+      }
+    },
+    "eth_getLogs": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "deea91e57461c4d3856ccfdcc4b6aa0a5a0122636fbca7867f2e845851e8d31e",
+        "canonical_bytes": 55730,
+        "latency_ms": 2.21
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "3f5f71d9a1471b487a93929a742fe920a3a00c30c54dc8159d534bd16ae34228",
+        "canonical_bytes": 25706,
+        "latency_ms": 1.86
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "cb459dd09feea643ea91022a4c88cc916b330b7b7e5ab9866ee3067f4e2f44c7",
+        "canonical_bytes": 12718,
+        "latency_ms": 1.99
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "6c5bea41b6c0c816da14fa91069793d96118a4ec79b4d078ac73a455b6913f20",
+        "canonical_bytes": 13362,
+        "latency_ms": 1.79
+      }
+    },
+    "eth_getFilterLogs": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "deea91e57461c4d3856ccfdcc4b6aa0a5a0122636fbca7867f2e845851e8d31e",
+        "canonical_bytes": 55730,
+        "latency_ms": 2.16
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "3f5f71d9a1471b487a93929a742fe920a3a00c30c54dc8159d534bd16ae34228",
+        "canonical_bytes": 25706,
+        "latency_ms": 2.04
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "cb459dd09feea643ea91022a4c88cc916b330b7b7e5ab9866ee3067f4e2f44c7",
+        "canonical_bytes": 12718,
+        "latency_ms": 1.69
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "6c5bea41b6c0c816da14fa91069793d96118a4ec79b4d078ac73a455b6913f20",
+        "canonical_bytes": 13362,
+        "latency_ms": 1.71
+      }
+    },
+    "debug_traceTransaction": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "fdc253cd3a135c2db9d47d4ee85595b7624737f84dc0e25beeeeb32b29320249",
+        "canonical_bytes": 6187,
+        "latency_ms": 13.27
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "38b3ae62b2e0314fa7ef99aabbbec9a718553e97da08a356827b27889e36e4e6",
+        "canonical_bytes": 4229,
+        "latency_ms": 7.62
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "659acd3b567de89cd2bdb80cf350df634535e13d17d3824ade81eb0e292a8885",
+        "canonical_bytes": 11285,
+        "latency_ms": 22.46
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "5af79213bf7da7f6e0a06b1ef9d5e01607d70540d50681b51c5ca791abb52296",
+        "canonical_bytes": 2178,
+        "latency_ms": 8.82
+      }
+    },
+    "debug_traceBlockByNumber": {
+      "30d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "b07f9fa93fa245be6e20625f06a0dfa84cede0192fe01f5467b1fbbedb2e6817",
+        "canonical_bytes": 2476384,
+        "latency_ms": 554.43
+      },
+      "90d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "df8553aca4b20fd9185c6e82c252d04307bb915458520dad59d779e2dd1c9086",
+        "canonical_bytes": 1850478,
+        "latency_ms": 456.46
+      },
+      "180d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "8ab98b530f401a0798a8e2bfa106d4f632af08726734675c835372a613a412d6",
+        "canonical_bytes": 4423673,
+        "latency_ms": 840.7
+      },
+      "400d": {
+        "match": true,
+        "status": "exact_match",
+        "sha256": "4d59e23b849344002dfd0bfb4c9f6312ee83ca8f6d99374cc0d8f141c1ac93d3",
+        "canonical_bytes": 3958204,
+        "latency_ms": 1070.66
+      }
+    },
+    "trace_block": {
+      "30d": {
+        "match": true,
+        "status": "schema_valid_reference_unsupported",
+        "detail": "valid schema (3732 traces)",
+        "sha256": "94d93fbc879cde390505e9997ddad3fbe42511f84c547e513203c5a509d22097",
+        "canonical_bytes": 3538832,
+        "latency_ms": 467.87
+      },
+      "90d": {
+        "match": true,
+        "status": "schema_valid_reference_unsupported",
+        "detail": "valid schema (2802 traces)",
+        "sha256": "9ea73ca7b94c3ed3be5a2216d6cea68743dd0c0c2856baf355c30e7f2ac4ebbe",
+        "canonical_bytes": 2651386,
+        "latency_ms": 371.88
+      },
+      "180d": {
+        "match": true,
+        "status": "schema_valid_reference_unsupported",
+        "detail": "valid schema (6739 traces)",
+        "sha256": "0f713c41cca950dbfe3d4f52eac36e18c3d7d64b245289c85048e0232b496e92",
+        "canonical_bytes": 6348445,
+        "latency_ms": 724.62
+      },
+      "400d": {
+        "match": true,
+        "status": "schema_valid_reference_unsupported",
+        "detail": "valid schema (6156 traces)",
+        "sha256": "d1adc8f570913472c8f6300bcc003ff362e7bb2cb09901acda533908a09683fb",
+        "canonical_bytes": 5739169,
+        "latency_ms": 789.37
+      }
+    }
+  }
+}
