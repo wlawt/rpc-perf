@@ -1,640 +1,2535 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "target": "candidate",
-  "fixture_sha256": "707cc8626e603860f1ce1b5b126c53b5cf54afaae31302f9ea31a21ed74e8f28",
+  "fixture_sha256": "49a72405cdeca3a1ff8dde8ab5bc8dd10cb5a08cd8ecec77091ee2216407311f",
   "results": {
     "eth_feeHistory": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "5bbbd6ec1ab3f32b51b060f06ec47c697f6ad7628c020841594fa8b3f0286879",
-        "canonical_bytes": 535,
-        "latency_ms": 6.12
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "blocks_5": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "a76f980a7af75d25310b593c30cf992807c11de69247e4426ec9bb4324512f3c",
+            "canonical_bytes": 533,
+            "latency_ms": 3.55
+          },
+          "blocks_50": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "806b43c3926bb459dad2c08547553247b9b427a73b6341a3cf1da982a6778dfe",
+            "canonical_bytes": 5124,
+            "latency_ms": 21.71
+          },
+          "blocks_256": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "31afa5a922c81d8d35829cd7b990218afb598326731cca18cad94d1857cc7647",
+            "canonical_bytes": 20515,
+            "latency_ms": 82.16
+          },
+          "blocks_1024": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "0761cc28b337ea1abc07013be5946e34eb1ba9fe1ab3e20f3791d023950edba7",
+            "canonical_bytes": 48393,
+            "latency_ms": 192.36
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "dc09ec83c49b2e80168f7450a3f00d85996431bbb83b7de5a41373461b40cdc4",
-        "canonical_bytes": 518,
-        "latency_ms": 5.86
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "blocks_5": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ca25be72689b68aa86d3d40acb52b80e5e808b7feccec86e6e307a790e74174b",
+            "canonical_bytes": 526,
+            "latency_ms": 5.79
+          },
+          "blocks_50": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "5750620ea406d54fa286b28d9142ee875901d2e1fcdfe23d0b654a5467e12a41",
+            "canonical_bytes": 4946,
+            "latency_ms": 26.0
+          },
+          "blocks_256": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "756b72c5d6d1dbaefeb30282a2e2db14d82a82b931cb27b59b5088afa46ae410",
+            "canonical_bytes": 19700,
+            "latency_ms": 94.16
+          },
+          "blocks_1024": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ae6c55e5207fc2e6c6dddec540d2ad4d0bc98d16eabf10fb6919e1acebcb498b",
+            "canonical_bytes": 48500,
+            "latency_ms": 212.01
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "110b840506ef3fc39ca25b32d9fdb8e66a724e9c7b88227f5906ee82c2840e21",
-        "canonical_bytes": 539,
-        "latency_ms": 5.19
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "blocks_5": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f73ab083545db1bd1bc1975ef53b59a96a25d80d68dc7d3a0f35b508acee2c78",
+            "canonical_bytes": 534,
+            "latency_ms": 5.45
+          },
+          "blocks_50": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1644efaf5b095a79b4322b643de42d3db6fdeb1b0b3634af5ec8c1e6f475bbfa",
+            "canonical_bytes": 5180,
+            "latency_ms": 22.27
+          },
+          "blocks_256": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c8fcb6b764958592e544a84097ef73eba5af3435ff4df621af05c8b7afde5280",
+            "canonical_bytes": 20610,
+            "latency_ms": 96.45
+          },
+          "blocks_1024": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "dd176234499a75defba2454f22ca4c2392ec82d507d448c939b27a3190e0c6d9",
+            "canonical_bytes": 48664,
+            "latency_ms": 192.23
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "e3f064b9d07e6f054bab25d5383d6c72312c0973bc24ddf2ed11cb3b8d635c60",
-        "canonical_bytes": 466,
-        "latency_ms": 5.85
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "blocks_5": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "91f4a4ecd9acafadc2721ec4ad47fc5985a6ce6b77d6512b561ec236b5e6c141",
+            "canonical_bytes": 454,
+            "latency_ms": 5.05
+          },
+          "blocks_50": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "583a5f7a9bf2f867b8071667415f14e051697a9588ce74a66831f9779e9b1d2b",
+            "canonical_bytes": 4417,
+            "latency_ms": 26.24
+          },
+          "blocks_256": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "5647959ca72e275264f49c054038346d5f2118215225fc55826e037f96d0ab96",
+            "canonical_bytes": 16758,
+            "latency_ms": 100.1
+          },
+          "blocks_1024": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "54d47d13720ba1ebaec3dd3f285cf9f871820049a8f5e7e5558710aa3b3e2453",
+            "canonical_bytes": 33330,
+            "latency_ms": 194.38
+          }
+        }
       }
     },
     "eth_getBlockByHash": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "edd9f3904a8091704c16e72741b8e9f35b53a69cf76a095de55ad00fbb81d1fe",
-        "canonical_bytes": 15271,
-        "latency_ms": 1.59
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "3a740050b5f05b0c6959826fd2b2d40abe1aed6f249d30d6e56b8b353035dadd",
+            "canonical_bytes": 2601,
+            "latency_ms": 1.37
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "02c285a26753c4801bbc84ab4cc81951cbf396bf6f6506b800e2bb70ca6f3195",
+            "canonical_bytes": 15519,
+            "latency_ms": 1.3
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "5a1682528d73adf2a32f3e1a836450ab1f1b188881f28e2cf02d59a8f609ab9d",
-        "canonical_bytes": 14512,
-        "latency_ms": 1.48
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "de10ce8e1530f1a20bd066cfe1698e8307121af09556d12d6a00100ac8cb9492",
+            "canonical_bytes": 14581,
+            "latency_ms": 1.33
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f719ce547b3c0f907f1b81e56e03f38e1ba8a1c9e7d8e31a58fd5c4db1c173b2",
+            "canonical_bytes": 223578,
+            "latency_ms": 2.56
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "3353dde0d7ca1cc0f41f572c0fbb06102b0074fdbc0a0b93797978ebe34a887d",
-        "canonical_bytes": 29761,
-        "latency_ms": 1.84
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fdb2da3751baf3ca9e9fff9885559994c4511c0575063a931a08a0077c29df09",
+            "canonical_bytes": 14788,
+            "latency_ms": 0.89
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6a2165a00a87e3ad8f626943a9cf116a43fafd4c141f38842f0ca17b642e9727",
+            "canonical_bytes": 320309,
+            "latency_ms": 2.19
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "2ec169db9564a6c3224518d0a04239ee3031cec7bffe261a431a26c3a1b1e9e3",
-        "canonical_bytes": 21736,
-        "latency_ms": 1.75
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "8003b5a0d102f03ab3319d2be005e89458dfaee27dd921dc309e680bee1d1f69",
+            "canonical_bytes": 20493,
+            "latency_ms": 1.65
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "3d7f01a95e0d6ea622e3ef3adb7c5c5fe3c44170cca3a7cb5d96add5632a1fcd",
+            "canonical_bytes": 558215,
+            "latency_ms": 3.03
+          }
+        }
       }
     },
     "eth_getBlockByNumber": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "edd9f3904a8091704c16e72741b8e9f35b53a69cf76a095de55ad00fbb81d1fe",
-        "canonical_bytes": 15271,
-        "latency_ms": 1.25
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "3a740050b5f05b0c6959826fd2b2d40abe1aed6f249d30d6e56b8b353035dadd",
+            "canonical_bytes": 2601,
+            "latency_ms": 0.96
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "02c285a26753c4801bbc84ab4cc81951cbf396bf6f6506b800e2bb70ca6f3195",
+            "canonical_bytes": 15519,
+            "latency_ms": 1.5
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "5a1682528d73adf2a32f3e1a836450ab1f1b188881f28e2cf02d59a8f609ab9d",
-        "canonical_bytes": 14512,
-        "latency_ms": 1.26
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "de10ce8e1530f1a20bd066cfe1698e8307121af09556d12d6a00100ac8cb9492",
+            "canonical_bytes": 14581,
+            "latency_ms": 0.97
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f719ce547b3c0f907f1b81e56e03f38e1ba8a1c9e7d8e31a58fd5c4db1c173b2",
+            "canonical_bytes": 223578,
+            "latency_ms": 1.84
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "3353dde0d7ca1cc0f41f572c0fbb06102b0074fdbc0a0b93797978ebe34a887d",
-        "canonical_bytes": 29761,
-        "latency_ms": 1.23
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fdb2da3751baf3ca9e9fff9885559994c4511c0575063a931a08a0077c29df09",
+            "canonical_bytes": 14788,
+            "latency_ms": 0.93
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6a2165a00a87e3ad8f626943a9cf116a43fafd4c141f38842f0ca17b642e9727",
+            "canonical_bytes": 320309,
+            "latency_ms": 2.14
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "2ec169db9564a6c3224518d0a04239ee3031cec7bffe261a431a26c3a1b1e9e3",
-        "canonical_bytes": 21736,
-        "latency_ms": 1.26
+        "variants_passed": 2,
+        "variants_total": 2,
+        "variants": {
+          "tx_hashes": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "8003b5a0d102f03ab3319d2be005e89458dfaee27dd921dc309e680bee1d1f69",
+            "canonical_bytes": 20493,
+            "latency_ms": 0.99
+          },
+          "full_txs": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "3d7f01a95e0d6ea622e3ef3adb7c5c5fe3c44170cca3a7cb5d96add5632a1fcd",
+            "canonical_bytes": 558215,
+            "latency_ms": 2.64
+          }
+        }
       }
     },
     "eth_getBlockReceipts": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "36b82220b2de1531ef7c9ee30ebc25fbf691ac3a69e3024f339eeeca3e0d2736",
-        "canonical_bytes": 857799,
-        "latency_ms": 6.01
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "89ec3a1dbeaf2585ac74dd18adbd7546a8e57bb92cb101d409b9ba5fadd74126",
+            "canonical_bytes": 34007,
+            "latency_ms": 1.88
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "1466b36cf3d7cadf703a1e4bbffa28f4cfc75f0c80adcb6d087c0c53de99e76f",
-        "canonical_bytes": 637347,
-        "latency_ms": 4.48
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "df882d5fbcd2f0c1020d7422cc2fe9ddc470f202d6fb5dd7a42031b76bd1e504",
+            "canonical_bytes": 1111839,
+            "latency_ms": 8.21
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "50c0b8763fb394755c0d2470d249331b69d7887fab17135eb48b04637859a7d2",
-        "canonical_bytes": 1341165,
-        "latency_ms": 7.72
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "7330db42e990613dbaca3a4ba36a8bbf03dd41e8ef5495b0f07049de36894f79",
+            "canonical_bytes": 1860925,
+            "latency_ms": 11.83
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "252eab26c89925823c77664c5a2526aca9bf31dab43b90fbaeb97ec0c143dbfa",
-        "canonical_bytes": 1552858,
-        "latency_ms": 8.61
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "33a2c7f0c5bc69ecbc8d9ccfe22a2e6c4ec3f24d42e51dec6e26a77d498ae53b",
+            "canonical_bytes": 2780309,
+            "latency_ms": 18.08
+          }
+        }
       }
     },
     "eth_getBlockTransactionCountByHash": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "48c692e26d5578a87c558f270d49b6e68396d14159e2ef8596536dbb2635c969",
-        "canonical_bytes": 6,
-        "latency_ms": 1.32
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "a0f755483a9eb41c201e9a0b2db99a4cd423a452c50b3cb8c06991dacd946360",
+            "canonical_bytes": 5,
+            "latency_ms": 0.98
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "9f1941479225da1e9f7afa9e680490fe24b7c9800a1777661c334bbd5c18ce82",
-        "canonical_bytes": 6,
-        "latency_ms": 1.24
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f99a702b0769d816512c309b4802c83bfe40b288118b4fce09f05099b10b31ff",
+            "canonical_bytes": 6,
+            "latency_ms": 0.98
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b0fdea45f250979a427fe6ec5ebb4d6d2acab3f6385b20149f51c03ef1cf6778",
-        "canonical_bytes": 7,
-        "latency_ms": 1.25
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "876fa579f4bf76a0c512bb228c8d6039a5a932f1da0bfbd384aa2e6f6d09fd5c",
+            "canonical_bytes": 6,
+            "latency_ms": 0.77
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "eddb44cde306775f8145b5e46cf6ee9dd798c13720db178693a8584efc8e8f80",
-        "canonical_bytes": 7,
-        "latency_ms": 1.19
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1f0f4a0d79b4c08b7e4b51b1a640105e61f69ddaa538e1ac16c3fcd53cf6bef8",
+            "canonical_bytes": 7,
+            "latency_ms": 1.0
+          }
+        }
       }
     },
     "eth_getBlockTransactionCountByNumber": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "48c692e26d5578a87c558f270d49b6e68396d14159e2ef8596536dbb2635c969",
-        "canonical_bytes": 6,
-        "latency_ms": 1.15
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "a0f755483a9eb41c201e9a0b2db99a4cd423a452c50b3cb8c06991dacd946360",
+            "canonical_bytes": 5,
+            "latency_ms": 1.0
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "9f1941479225da1e9f7afa9e680490fe24b7c9800a1777661c334bbd5c18ce82",
-        "canonical_bytes": 6,
-        "latency_ms": 1.2
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f99a702b0769d816512c309b4802c83bfe40b288118b4fce09f05099b10b31ff",
+            "canonical_bytes": 6,
+            "latency_ms": 0.99
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b0fdea45f250979a427fe6ec5ebb4d6d2acab3f6385b20149f51c03ef1cf6778",
-        "canonical_bytes": 7,
-        "latency_ms": 1.2
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "876fa579f4bf76a0c512bb228c8d6039a5a932f1da0bfbd384aa2e6f6d09fd5c",
+            "canonical_bytes": 6,
+            "latency_ms": 0.88
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "eddb44cde306775f8145b5e46cf6ee9dd798c13720db178693a8584efc8e8f80",
-        "canonical_bytes": 7,
-        "latency_ms": 1.21
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1f0f4a0d79b4c08b7e4b51b1a640105e61f69ddaa538e1ac16c3fcd53cf6bef8",
+            "canonical_bytes": 7,
+            "latency_ms": 0.85
+          }
+        }
       }
     },
     "eth_getBalance": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "2275cc51a2dd37eb3b6937910689de846d03b1515acdb2dd7d9c499a0eccd7f5",
-        "canonical_bytes": 19,
-        "latency_ms": 1.74
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f35ba5e7e2936e2d8831796d974b2232115c67af63f754bd37ee609244897340",
+            "canonical_bytes": 17,
+            "latency_ms": 2.09
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d47a86c4fb513129e32fa09f885315c87639eff871b6f005a4d640ba6519362f",
+            "canonical_bytes": 18,
+            "latency_ms": 1.3
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "900238c4b70206173dcafad0d497ed0bebd778006f3b81be8c97a5f117295fb3",
+            "canonical_bytes": 5,
+            "latency_ms": 1.61
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "0d5790739734766a800b085c373dc0a2d4ae9caa8cc9fe3044528da1ba76b9f6",
-        "canonical_bytes": 20,
-        "latency_ms": 1.76
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "963f8f6f75b8fafc4b2ab286262c439fd2dcc986f06990ab56f14aee273af991",
+            "canonical_bytes": 19,
+            "latency_ms": 1.58
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "23f22dbb6cda32610f6400d75595f1acbb3e572d3ef2ece4ab77992bda914890",
+            "canonical_bytes": 19,
+            "latency_ms": 1.73
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "900238c4b70206173dcafad0d497ed0bebd778006f3b81be8c97a5f117295fb3",
+            "canonical_bytes": 5,
+            "latency_ms": 1.83
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "d0c2a665463d63e1c1bebd3490783061e0ddd525e7005ea95180f50edd4a7e29",
-        "canonical_bytes": 20,
-        "latency_ms": 1.88
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "82ded0ef0a3dbc7b69fe9a9ce9850da7a1a5a33424eae94ef46367704b069396",
+            "canonical_bytes": 22,
+            "latency_ms": 1.76
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c597bd2299e9698a124d74030ada1d1fde56596851cc8782ea89cd0c82b122c7",
+            "canonical_bytes": 23,
+            "latency_ms": 1.86
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f0f0d27168d386c764f6f7e01ab7f9305a81e97c4bd1559793c794bdcff5302d",
+            "canonical_bytes": 18,
+            "latency_ms": 1.9
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b737b43c411652e7b03bac0ee1dabf3bd7c55369bfe3acc3cfe891d20e0524b2",
-        "canonical_bytes": 18,
-        "latency_ms": 1.82
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6021785de179d3f56a1815b1a0cfb7591b2ee9c49f1051e1231aac5f9cd1a406",
+            "canonical_bytes": 20,
+            "latency_ms": 1.7
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "86363fd6599fc729b1c0700508f081dacb47daeeb113f903e58cf440dc916578",
+            "canonical_bytes": 18,
+            "latency_ms": 1.91
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "900238c4b70206173dcafad0d497ed0bebd778006f3b81be8c97a5f117295fb3",
+            "canonical_bytes": 5,
+            "latency_ms": 1.78
+          }
+        }
       }
     },
     "eth_getStorageAt": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
-        "canonical_bytes": 68,
-        "latency_ms": 1.81
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_impl": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+            "canonical_bytes": 68,
+            "latency_ms": 1.8
+          },
+          "block_contract_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "88700ae849c5ddd12e1d8a2c3221be6bec9061deee12e0a7aa7f7e8a0eda2d5f",
+            "canonical_bytes": 68,
+            "latency_ms": 2.02
+          },
+          "usdc_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f7a2ad61cd9e3a4ce3d9f1745a480c23c26bdec55d50448755d6a0a50ff8ee62",
+            "canonical_bytes": 68,
+            "latency_ms": 2.16
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
-        "canonical_bytes": 68,
-        "latency_ms": 1.58
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_impl": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+            "canonical_bytes": 68,
+            "latency_ms": 0.99
+          },
+          "block_contract_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c66f28297a7b17e4130b64bb9b835f02a050cfbcddb44a5b4edfff6e7dc458fb",
+            "canonical_bytes": 68,
+            "latency_ms": 1.93
+          },
+          "usdc_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f7a2ad61cd9e3a4ce3d9f1745a480c23c26bdec55d50448755d6a0a50ff8ee62",
+            "canonical_bytes": 68,
+            "latency_ms": 1.49
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
-        "canonical_bytes": 68,
-        "latency_ms": 1.62
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_impl": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+            "canonical_bytes": 68,
+            "latency_ms": 1.24
+          },
+          "block_contract_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "88700ae849c5ddd12e1d8a2c3221be6bec9061deee12e0a7aa7f7e8a0eda2d5f",
+            "canonical_bytes": 68,
+            "latency_ms": 2.08
+          },
+          "usdc_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f7a2ad61cd9e3a4ce3d9f1745a480c23c26bdec55d50448755d6a0a50ff8ee62",
+            "canonical_bytes": 68,
+            "latency_ms": 1.33
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
-        "canonical_bytes": 68,
-        "latency_ms": 1.31
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_impl": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "69fe5117d28dc68f8d298dfa1df4f44f11f4aa3fed9d7d0f303b4396d5822c2b",
+            "canonical_bytes": 68,
+            "latency_ms": 1.14
+          },
+          "block_contract_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "88700ae849c5ddd12e1d8a2c3221be6bec9061deee12e0a7aa7f7e8a0eda2d5f",
+            "canonical_bytes": 68,
+            "latency_ms": 2.89
+          },
+          "usdc_slot0": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f7a2ad61cd9e3a4ce3d9f1745a480c23c26bdec55d50448755d6a0a50ff8ee62",
+            "canonical_bytes": 68,
+            "latency_ms": 1.57
+          }
+        }
       }
     },
     "eth_getTransactionCount": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "850df984b91b21d7e3254d37057a5bfe575bc592b3bcda292996fefc5e644947",
-        "canonical_bytes": 9,
-        "latency_ms": 1.58
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6b1e489357c79db3a30f28e11d5a2f93ad783c8f1039c00fb477b74dacde233c",
+            "canonical_bytes": 9,
+            "latency_ms": 1.1
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1facd68c9615345cc7a32b7cc6588b5567fea78c372eb0eef18bb909148c7c03",
+            "canonical_bytes": 10,
+            "latency_ms": 1.13
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "32d74fe09a60fb247229b49f6dfc2a06ba10e72cb813e62e8852415654381784",
+            "canonical_bytes": 5,
+            "latency_ms": 1.21
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b759bed0154f59c888c5c411b619df8ab773fc54388630c33531c4a84fe2c8e1",
-        "canonical_bytes": 10,
-        "latency_ms": 1.54
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ab4f89247f8bf0144b15f79be34af772385077eb839da540fc3ab91eeb8f4bad",
+            "canonical_bytes": 9,
+            "latency_ms": 1.3
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "aba43d1c6f35d6ef5f036c603fce1629e54ce06a6387abe9bd8d283edefdadd2",
+            "canonical_bytes": 9,
+            "latency_ms": 1.4
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "32d74fe09a60fb247229b49f6dfc2a06ba10e72cb813e62e8852415654381784",
+            "canonical_bytes": 5,
+            "latency_ms": 1.5
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "56485342801bef0a7a8741c14ff382ed14700e6271dd61f33dd8b1a59f6f58bd",
-        "canonical_bytes": 9,
-        "latency_ms": 1.6
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "2239b694759724e386f5a95cfc5e4484800505ddebca04c3d4e7fc794dd03fe2",
+            "canonical_bytes": 8,
+            "latency_ms": 1.47
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "a580f8ddf5c6f42b6ea6ffb1696d92674fb7d3b4f4195e841f5c6efd4ff10828",
+            "canonical_bytes": 10,
+            "latency_ms": 1.01
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "32d74fe09a60fb247229b49f6dfc2a06ba10e72cb813e62e8852415654381784",
+            "canonical_bytes": 5,
+            "latency_ms": 1.57
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b93864b6926537609fddb299ce52892429488f5011eaf2acb668544b4bbaf921",
-        "canonical_bytes": 9,
-        "latency_ms": 1.58
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "0b6053329460cd652cfb1eb65edaccc6bd86b9a02e8c977341a18442ec576a5a",
+            "canonical_bytes": 10,
+            "latency_ms": 1.6
+          },
+          "alt_sender": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "4bd9249b2ff4f6624afc636b930148490a831cb2d01a3f873fa4929d37f78d32",
+            "canonical_bytes": 7,
+            "latency_ms": 1.55
+          },
+          "contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "32d74fe09a60fb247229b49f6dfc2a06ba10e72cb813e62e8852415654381784",
+            "canonical_bytes": 5,
+            "latency_ms": 1.49
+          }
+        }
       }
     },
     "eth_getCode": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
-        "canonical_bytes": 3708,
-        "latency_ms": 1.86
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_proxy": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+            "canonical_bytes": 3708,
+            "latency_ms": 1.72
+          },
+          "block_contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "9504eb256298994e6c485684890dbfba074653f620dd5cb2a27184762464ca1a",
+            "canonical_bytes": 17328,
+            "latency_ms": 1.6
+          },
+          "multicall3": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c9b98dbc10ae124804920cf8a4767a039631ca9ff40e615e246495bca8534c32",
+            "canonical_bytes": 7620,
+            "latency_ms": 1.77
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
-        "canonical_bytes": 3708,
-        "latency_ms": 1.69
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_proxy": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+            "canonical_bytes": 3708,
+            "latency_ms": 1.55
+          },
+          "block_contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fa409c7a5e04a149d9e6acf1ce05ad506a0f56336d759a3576b0677a6c87ed3b",
+            "canonical_bytes": 280,
+            "latency_ms": 1.39
+          },
+          "multicall3": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c9b98dbc10ae124804920cf8a4767a039631ca9ff40e615e246495bca8534c32",
+            "canonical_bytes": 7620,
+            "latency_ms": 1.5
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
-        "canonical_bytes": 3708,
-        "latency_ms": 1.62
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_proxy": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+            "canonical_bytes": 3708,
+            "latency_ms": 1.49
+          },
+          "block_contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "cc2c73921f430c0ce78f5ce909934abb23b49b87060a7a0c8011a72a1952e8d3",
+            "canonical_bytes": 422,
+            "latency_ms": 1.4
+          },
+          "multicall3": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c9b98dbc10ae124804920cf8a4767a039631ca9ff40e615e246495bca8534c32",
+            "canonical_bytes": 7620,
+            "latency_ms": 1.84
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
-        "canonical_bytes": 3708,
-        "latency_ms": 1.36
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "usdc_proxy": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "de8783befb891057bc74e402026971c294f2bcbd0e81a9e3fa9cc0da643424db",
+            "canonical_bytes": 3708,
+            "latency_ms": 0.99
+          },
+          "block_contract": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "7d2e25e5eb841efdf1c54353cf965c0c2faef851fbe52c106533d7f755c5e807",
+            "canonical_bytes": 11214,
+            "latency_ms": 1.51
+          },
+          "multicall3": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c9b98dbc10ae124804920cf8a4767a039631ca9ff40e615e246495bca8534c32",
+            "canonical_bytes": 7620,
+            "latency_ms": 1.49
+          }
+        }
       }
     },
     "eth_call": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "e96ad177fc8a62e8be32bf0b8c934971c108b7926992730d94d3561d5598412e",
-        "canonical_bytes": 68,
-        "latency_ms": 5.49
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "usdc_total_supply": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "62db442e2e9968ffcf45c71571623666bce14b66157670691dcfd6551f94e851",
+            "canonical_bytes": 68,
+            "latency_ms": 4.33
+          },
+          "usdc_balance_of": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "88700ae849c5ddd12e1d8a2c3221be6bec9061deee12e0a7aa7f7e8a0eda2d5f",
+            "canonical_bytes": 68,
+            "latency_ms": 2.02
+          },
+          "multicall3_batch_20": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "851a6a43047365b3d16188b71278cc1f990e7581db251fc5a491f75b55c911cc",
+            "canonical_bytes": 6724,
+            "latency_ms": 7.44
+          },
+          "uniswap_v3_quote_10eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e1398e9260de77e1b72d2df3fb007e84db84b3783022556088a5eab17dd0fd6e",
+            "canonical_bytes": 260,
+            "latency_ms": 4.25
+          },
+          "uniswap_v3_quote_500eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c8ba23cebaf146fdb76bf5862b0cd5373fe980d9c1da1738955e2a0b6a904f7e",
+            "canonical_bytes": 260,
+            "latency_ms": 9.75
+          },
+          "state_override_quote": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e1398e9260de77e1b72d2df3fb007e84db84b3783022556088a5eab17dd0fd6e",
+            "canonical_bytes": 260,
+            "latency_ms": 2.24
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "3f450883e249b3bb451581b320201cf5e92be3bef07fa1048edc6227c3538ad9",
-        "canonical_bytes": 68,
-        "latency_ms": 2.12
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "usdc_total_supply": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d44bd8e2f1b274def6a546088a32696e686cc2b2c77a3a0d3b1450ef28316349",
+            "canonical_bytes": 68,
+            "latency_ms": 1.93
+          },
+          "usdc_balance_of": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "bc92d178d0d1383d764871014f6260d2e83e14d6561bdd2a6d44c2532e98aff8",
+            "canonical_bytes": 68,
+            "latency_ms": 2.32
+          },
+          "multicall3_batch_20": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "598f60bf72ce91bc62f5dbb7e150db080c051751d49e39a2d62b21de0391a544",
+            "canonical_bytes": 6724,
+            "latency_ms": 4.89
+          },
+          "uniswap_v3_quote_10eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "585350303efab5cb17d17aa78428a77653d237fda45e53562914fc4727b9d348",
+            "canonical_bytes": 260,
+            "latency_ms": 2.27
+          },
+          "uniswap_v3_quote_500eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "4d3b17f6710b25a00c585e6505a64e79f552f4066bbccdb993f833726348b917",
+            "canonical_bytes": 260,
+            "latency_ms": 6.73
+          },
+          "state_override_quote": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "585350303efab5cb17d17aa78428a77653d237fda45e53562914fc4727b9d348",
+            "canonical_bytes": 260,
+            "latency_ms": 2.05
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "647cbe97f3e81a2099667bf3415a1caff448ec44555cee2d28ed324a16c77683",
-        "canonical_bytes": 68,
-        "latency_ms": 2.31
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "usdc_total_supply": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "a3b99c9e948fa90db8821c6b940a2dea80c29b2e772ec9151b966fc7c5a81e58",
+            "canonical_bytes": 68,
+            "latency_ms": 2.07
+          },
+          "usdc_balance_of": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f7ea94f9b8de5af98b91efe993d73ff6e8ddea0162711c6228432e51d90b1709",
+            "canonical_bytes": 68,
+            "latency_ms": 2.17
+          },
+          "multicall3_batch_20": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "5dff4024126a28bb2dee8542654b0ddefa883e7591581f4ac1088b946b643b40",
+            "canonical_bytes": 6724,
+            "latency_ms": 4.57
+          },
+          "uniswap_v3_quote_10eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "14832bf3a8718c2a1d81be7c7742434be288978b20204bf46604d144578680cb",
+            "canonical_bytes": 260,
+            "latency_ms": 2.3
+          },
+          "uniswap_v3_quote_500eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6373a81783ba51653740789a5c3e183afebec62048cedd4b7a8c71c924ca34d1",
+            "canonical_bytes": 260,
+            "latency_ms": 5.67
+          },
+          "state_override_quote": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "14832bf3a8718c2a1d81be7c7742434be288978b20204bf46604d144578680cb",
+            "canonical_bytes": 260,
+            "latency_ms": 2.17
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "3b759f203e7d135d62a70082bb66875cd67adf9766beafa5537a30a35de5cafa",
-        "canonical_bytes": 68,
-        "latency_ms": 2.4
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "usdc_total_supply": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "9e842980062982884266fe7df521f314e436e47269279e5421cd1a4ea48af23f",
+            "canonical_bytes": 68,
+            "latency_ms": 2.26
+          },
+          "usdc_balance_of": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "88700ae849c5ddd12e1d8a2c3221be6bec9061deee12e0a7aa7f7e8a0eda2d5f",
+            "canonical_bytes": 68,
+            "latency_ms": 2.35
+          },
+          "multicall3_batch_20": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "a82f58f42edd46bdba551e1296d141b0a3a90d689548f04a77f2a99f7e86622e",
+            "canonical_bytes": 6724,
+            "latency_ms": 5.1
+          },
+          "uniswap_v3_quote_10eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c208c9fb9f943c63fec91afa57f2535c946dd7fd0a6dd4b789c5b6ca70d9e40d",
+            "canonical_bytes": 260,
+            "latency_ms": 2.27
+          },
+          "uniswap_v3_quote_500eth": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "4bfda3f89de75bb9ed2e1803a08fcf0eb69ff06a80b9e99a12eb32804ae0055b",
+            "canonical_bytes": 260,
+            "latency_ms": 6.12
+          },
+          "state_override_quote": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c208c9fb9f943c63fec91afa57f2535c946dd7fd0a6dd4b789c5b6ca70d9e40d",
+            "canonical_bytes": 260,
+            "latency_ms": 2.12
+          }
+        }
       }
     },
     "eth_simulateV1": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "3d6a25e3523607585f1d13afbe43ed65220fcc85253fab733d472237463c396c",
-        "canonical_bytes": 1721,
-        "latency_ms": 3.62
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "single_block_1call": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "a0f444d86214bacd39dc1a1d24907ac28d270e4a2f311edbad8acc3981583cad",
+            "canonical_bytes": 1720,
+            "latency_ms": 6.32
+          },
+          "single_block_3calls": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "0366a4ea417414089f1069ec8d38bf914f01aa6ef57a4b02168a531dc04f5410",
+            "canonical_bytes": 2159,
+            "latency_ms": 2.1
+          },
+          "multi_block_3blocks": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "4f3d949b0067784aa4034303011b91f3360ccdccdc3e92866ae2008d917a8092",
+            "canonical_bytes": 5286,
+            "latency_ms": 2.66
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "5b65becf615bd64bf299cf51859c01b40e866729deaf3536a16a8a090488d4c3",
-        "canonical_bytes": 1721,
-        "latency_ms": 2.89
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "single_block_1call": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "24c1da8001c59d10da3f80f71cbc7a62a2edb9e8261c456e57e7439dcf02484d",
+            "canonical_bytes": 1721,
+            "latency_ms": 2.26
+          },
+          "single_block_3calls": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c67b9238f39ac0455653855375af6e27411a0477016e440b21e303b962c50027",
+            "canonical_bytes": 2160,
+            "latency_ms": 2.07
+          },
+          "multi_block_3blocks": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e43a5a0c5345b98af7aa2c5dba3b1106c67c7762598cbaf864cf3b508b47c4b5",
+            "canonical_bytes": 5289,
+            "latency_ms": 2.42
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "10dc2eab67ac3a03b123850126f1219da392c89bcb1a87d769a5df9a9a883fc9",
-        "canonical_bytes": 1721,
-        "latency_ms": 2.42
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "single_block_1call": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fd1c12aec05b36677e26c093be521df622eead78e0f83ab45a6440562219a4f4",
+            "canonical_bytes": 1721,
+            "latency_ms": 2.12
+          },
+          "single_block_3calls": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "46ba0eb042bcd815e0d5802028de5c49c4f4dad15cc9713ebcce711f4097cad8",
+            "canonical_bytes": 2160,
+            "latency_ms": 2.1
+          },
+          "multi_block_3blocks": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b166aee4062db04ca65cedb6806a62403c341b3331a0b39dc6e00120a5c22986",
+            "canonical_bytes": 5289,
+            "latency_ms": 2.44
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "10534bb0dab42a90d28a3180a766cb48ebea679af3dac688de9c4f78bb673365",
-        "canonical_bytes": 1701,
-        "latency_ms": 2.64
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "single_block_1call": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "83514e57343e591dfa555f75597c9a246ad1dc59ad5b90972731245d7de2be90",
+            "canonical_bytes": 1701,
+            "latency_ms": 2.2
+          },
+          "single_block_3calls": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "4dfc990c613ad092e18351924f44b85ecffe804d5aad755d1fc404db4de19248",
+            "canonical_bytes": 2140,
+            "latency_ms": 1.88
+          },
+          "multi_block_3blocks": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "73137ab3cf8e865b525c9da5d974e5da41ddb8feeeb1240aef08459e1d5c1630",
+            "canonical_bytes": 5229,
+            "latency_ms": 2.54
+          }
+        }
       }
     },
     "eth_getTransactionByHash": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "91c976426a4d0e2155a3d73bcc686068b0936f5f412bb7422a0df995a7f70f64",
-        "canonical_bytes": 901,
-        "latency_ms": 2.29
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1492fe48fda9dbcfe68f3d9b52583e96b69b7edbfbff6d695666ec572588382f",
+            "canonical_bytes": 808,
+            "latency_ms": 1.25
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f59db8ce6754a504509111a3262032f3434db167f557a74f75efc564837811f7",
+            "canonical_bytes": 873,
+            "latency_ms": 1.69
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fdf78d9fc6cf2f719c77fd1d13f8c3b8233d436ecfdf06ff3234800048b86b38",
+            "canonical_bytes": 786,
+            "latency_ms": 1.7
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b3570cdf37d7ab130d24e384e91dc88d9fc4e6887582ebbe70599392c26bb6a2",
-        "canonical_bytes": 1228,
-        "latency_ms": 2.65
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d49eb39d70aab55ea3646971c58904d2641ef9eb7c76d6833831536fd00db0ba",
+            "canonical_bytes": 907,
+            "latency_ms": 1.64
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ab63a44868f08a7a95d8040656c08ed306b43414a1d24007afa18008e3ad7c85",
+            "canonical_bytes": 840,
+            "latency_ms": 1.58
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "01e6b0983f52eb1c34a663c282ff195731fd3038834b74a7aa6c4894789bf02c",
+            "canonical_bytes": 707,
+            "latency_ms": 1.91
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "833c94de7479674559f1c9aaf409455e05308d80b1bf92f88aadd1c2a9b53f13",
-        "canonical_bytes": 904,
-        "latency_ms": 2.81
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d0964367e02dc76de4d41ca987f0277441a965460e3f91830c03ec1b0ec6ea28",
+            "canonical_bytes": 846,
+            "latency_ms": 1.62
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b9245a8d7664b5e876fd47d90f9e99fb3a0e0dd9802c2bbd931d458bb8b007c6",
+            "canonical_bytes": 7559,
+            "latency_ms": 1.65
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "97a4cc923b8b068d6882d4c12938bf34fe174a5a6cb9d87a7b2bceb5f58a2a79",
+            "canonical_bytes": 620,
+            "latency_ms": 1.77
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "f4a3e59fa8245989731f7a55a55087734010981e5d54991807c0787f0d48ac56",
-        "canonical_bytes": 870,
-        "latency_ms": 2.96
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e0b686a82c411f61908e7d57e5cd69102e05be33d3aceae4db58f100616b1291",
+            "canonical_bytes": 885,
+            "latency_ms": 1.65
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "843bedae4875ba2b6fb4de670984c05b0b606bbfab3cb847d274d2ffac31c8e0",
+            "canonical_bytes": 12166,
+            "latency_ms": 1.66
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "df26a0be9a96d9a969461fe0a1a1405da3bc0ca7845bbf5dc6b10ce97089423e",
+            "canonical_bytes": 710,
+            "latency_ms": 1.77
+          }
+        }
       }
     },
     "eth_getTransactionByBlockHashAndIndex": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "91c976426a4d0e2155a3d73bcc686068b0936f5f412bb7422a0df995a7f70f64",
-        "canonical_bytes": 901,
-        "latency_ms": 1.21
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1492fe48fda9dbcfe68f3d9b52583e96b69b7edbfbff6d695666ec572588382f",
+            "canonical_bytes": 808,
+            "latency_ms": 0.93
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f59db8ce6754a504509111a3262032f3434db167f557a74f75efc564837811f7",
+            "canonical_bytes": 873,
+            "latency_ms": 1.25
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fdf78d9fc6cf2f719c77fd1d13f8c3b8233d436ecfdf06ff3234800048b86b38",
+            "canonical_bytes": 786,
+            "latency_ms": 1.07
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b3570cdf37d7ab130d24e384e91dc88d9fc4e6887582ebbe70599392c26bb6a2",
-        "canonical_bytes": 1228,
-        "latency_ms": 1.24
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d49eb39d70aab55ea3646971c58904d2641ef9eb7c76d6833831536fd00db0ba",
+            "canonical_bytes": 907,
+            "latency_ms": 0.94
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ab63a44868f08a7a95d8040656c08ed306b43414a1d24007afa18008e3ad7c85",
+            "canonical_bytes": 840,
+            "latency_ms": 0.94
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "01e6b0983f52eb1c34a663c282ff195731fd3038834b74a7aa6c4894789bf02c",
+            "canonical_bytes": 707,
+            "latency_ms": 0.93
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "833c94de7479674559f1c9aaf409455e05308d80b1bf92f88aadd1c2a9b53f13",
-        "canonical_bytes": 904,
-        "latency_ms": 1.19
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d0964367e02dc76de4d41ca987f0277441a965460e3f91830c03ec1b0ec6ea28",
+            "canonical_bytes": 846,
+            "latency_ms": 0.99
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b9245a8d7664b5e876fd47d90f9e99fb3a0e0dd9802c2bbd931d458bb8b007c6",
+            "canonical_bytes": 7559,
+            "latency_ms": 0.93
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "97a4cc923b8b068d6882d4c12938bf34fe174a5a6cb9d87a7b2bceb5f58a2a79",
+            "canonical_bytes": 620,
+            "latency_ms": 0.94
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "f4a3e59fa8245989731f7a55a55087734010981e5d54991807c0787f0d48ac56",
-        "canonical_bytes": 870,
-        "latency_ms": 1.18
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e0b686a82c411f61908e7d57e5cd69102e05be33d3aceae4db58f100616b1291",
+            "canonical_bytes": 885,
+            "latency_ms": 0.9
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "843bedae4875ba2b6fb4de670984c05b0b606bbfab3cb847d274d2ffac31c8e0",
+            "canonical_bytes": 12166,
+            "latency_ms": 1.39
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "df26a0be9a96d9a969461fe0a1a1405da3bc0ca7845bbf5dc6b10ce97089423e",
+            "canonical_bytes": 710,
+            "latency_ms": 1.29
+          }
+        }
       }
     },
     "eth_getTransactionByBlockNumberAndIndex": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "91c976426a4d0e2155a3d73bcc686068b0936f5f412bb7422a0df995a7f70f64",
-        "canonical_bytes": 901,
-        "latency_ms": 1.29
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1492fe48fda9dbcfe68f3d9b52583e96b69b7edbfbff6d695666ec572588382f",
+            "canonical_bytes": 808,
+            "latency_ms": 1.54
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f59db8ce6754a504509111a3262032f3434db167f557a74f75efc564837811f7",
+            "canonical_bytes": 873,
+            "latency_ms": 1.08
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fdf78d9fc6cf2f719c77fd1d13f8c3b8233d436ecfdf06ff3234800048b86b38",
+            "canonical_bytes": 786,
+            "latency_ms": 1.29
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "b3570cdf37d7ab130d24e384e91dc88d9fc4e6887582ebbe70599392c26bb6a2",
-        "canonical_bytes": 1228,
-        "latency_ms": 1.2
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d49eb39d70aab55ea3646971c58904d2641ef9eb7c76d6833831536fd00db0ba",
+            "canonical_bytes": 907,
+            "latency_ms": 1.11
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ab63a44868f08a7a95d8040656c08ed306b43414a1d24007afa18008e3ad7c85",
+            "canonical_bytes": 840,
+            "latency_ms": 0.95
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "01e6b0983f52eb1c34a663c282ff195731fd3038834b74a7aa6c4894789bf02c",
+            "canonical_bytes": 707,
+            "latency_ms": 1.35
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "833c94de7479674559f1c9aaf409455e05308d80b1bf92f88aadd1c2a9b53f13",
-        "canonical_bytes": 904,
-        "latency_ms": 1.21
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d0964367e02dc76de4d41ca987f0277441a965460e3f91830c03ec1b0ec6ea28",
+            "canonical_bytes": 846,
+            "latency_ms": 0.91
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b9245a8d7664b5e876fd47d90f9e99fb3a0e0dd9802c2bbd931d458bb8b007c6",
+            "canonical_bytes": 7559,
+            "latency_ms": 0.95
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "97a4cc923b8b068d6882d4c12938bf34fe174a5a6cb9d87a7b2bceb5f58a2a79",
+            "canonical_bytes": 620,
+            "latency_ms": 1.33
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "f4a3e59fa8245989731f7a55a55087734010981e5d54991807c0787f0d48ac56",
-        "canonical_bytes": 870,
-        "latency_ms": 1.22
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e0b686a82c411f61908e7d57e5cd69102e05be33d3aceae4db58f100616b1291",
+            "canonical_bytes": 885,
+            "latency_ms": 1.25
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "843bedae4875ba2b6fb4de670984c05b0b606bbfab3cb847d274d2ffac31c8e0",
+            "canonical_bytes": 12166,
+            "latency_ms": 0.95
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "df26a0be9a96d9a969461fe0a1a1405da3bc0ca7845bbf5dc6b10ce97089423e",
+            "canonical_bytes": 710,
+            "latency_ms": 0.92
+          }
+        }
       }
     },
     "eth_getTransactionReceipt": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "903ef565d9026113f125459ecc2bec9dabe0409b1611dfd0dffe383ab9d27caf",
-        "canonical_bytes": 3481,
-        "latency_ms": 1.51
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "cfe9049ec1b28e2c30d28a74f8ce225d33cb8d9c0485b06f9c5c0dbf35b2f280",
+            "canonical_bytes": 2267,
+            "latency_ms": 1.95
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c19a72e98e8aae2b59115807990536d52f5a47aa1d48be94168e0a8489941986",
+            "canonical_bytes": 5271,
+            "latency_ms": 1.73
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fb931cf2c3efb5cd500f28ec55b56057308d4451c61549a36b067135188cdba9",
+            "canonical_bytes": 1197,
+            "latency_ms": 1.31
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "2a1f13dbe1fd47a5c0c19f59653004ebdefff37b7f7d927be0fe665f8f16e597",
-        "canonical_bytes": 3353,
-        "latency_ms": 1.77
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "43dbb4f6dcea22ebe8650434e65925fcaed7281608effcc6a1f8aaf1125be9d4",
+            "canonical_bytes": 1693,
+            "latency_ms": 1.76
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "222e43e4050a60562ea9c738658a70bf435bfa336cfc518642c26e399365d92f",
+            "canonical_bytes": 268487,
+            "latency_ms": 2.99
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "8c73f03c262dee5d5164498287292ffcc94bfaaec7064bfdf41e15ae40c9b2c6",
+            "canonical_bytes": 1201,
+            "latency_ms": 1.56
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "08b8b6b0592bfb3d4684c3a581b12d94cb6182fc78fc5604734835db23e5dd2e",
-        "canonical_bytes": 3354,
-        "latency_ms": 1.67
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "259ddeecebdc089870c30671c984f8be3584a9009914233c4cabce5336890a0e",
+            "canonical_bytes": 1831,
+            "latency_ms": 1.75
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6123b8573082aacb9b700047dfd6421d4f4795194f08630b0c767106ed69f57e",
+            "canonical_bytes": 124000,
+            "latency_ms": 1.91
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "1b0b0fde9c30b5f9eeb9918f059c564a887590f0198ebd29b5d7ac18251952c6",
+            "canonical_bytes": 1199,
+            "latency_ms": 1.47
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "04c0113f8c6306334c92a4c8895a1c3cdba8dc535ecea1f4db2c107d43a13679",
-        "canonical_bytes": 1140,
-        "latency_ms": 1.53
+        "variants_passed": 3,
+        "variants_total": 3,
+        "variants": {
+          "default_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e430528ff9e01d09403b9be9cf7254b4ee1bf627136735ba634799e75f75641e",
+            "canonical_bytes": 3423,
+            "latency_ms": 1.59
+          },
+          "high_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "477441cbc6a2a29449536d5e975b52f4bd8e57a928cdcd533b793aeeccc813eb",
+            "canonical_bytes": 408694,
+            "latency_ms": 2.97
+          },
+          "low_gas_tx": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d3ce05a3124cf67fc94ab7ea95c59fc2d33d159c9a05f55d3c9f2d4d51d69dee",
+            "canonical_bytes": 1141,
+            "latency_ms": 1.54
+          }
+        }
       }
     },
     "eth_getLogs": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "deea91e57461c4d3856ccfdcc4b6aa0a5a0122636fbca7867f2e845851e8d31e",
-        "canonical_bytes": 55730,
-        "latency_ms": 2.21
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "dba87311a5125421db3a6cd87753eb811c5c19860ad30ab5d46cf56d41dc02f7",
+            "canonical_bytes": 1071,
+            "latency_ms": 1.77
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "218de6a7ed29cd59ba46bf1657ba07a04ca363d379f17b1d207fe4a93b604333",
+            "canonical_bytes": 8026,
+            "latency_ms": 3.08
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d8a96be3dcafa35c7cee1ffb3c73d9d69ea66174e6f84d39b4a8cd37588fe273",
+            "canonical_bytes": 17656,
+            "latency_ms": 4.11
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "30ebba83d1fd257558427974afbba95370c37f35ac7d36a80eb797d1cd71cce9",
+            "canonical_bytes": 117060,
+            "latency_ms": 6.69
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b9d9d229f9eb2d90e80a7415fbe411925e01b76217bd9f21ca0b98c333736773",
+            "canonical_bytes": 80934,
+            "latency_ms": 16.07
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "13b7ae810721de841191f0c99eaaaaae3d5f30c900f6a86c28221b319cd37080",
+            "canonical_bytes": 282680,
+            "latency_ms": 3.95
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "3f5f71d9a1471b487a93929a742fe920a3a00c30c54dc8159d534bd16ae34228",
-        "canonical_bytes": 25706,
-        "latency_ms": 1.86
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c80fc327d1dc35878b759ddfa9d5d78f987ce1b65bf03a2ab42eb0be2cd4bfdc",
+            "canonical_bytes": 994,
+            "latency_ms": 1.18
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d851d8b6854218d21422ac91f8c31301374836a80dac19c7cf5e886aa08e5aa3",
+            "canonical_bytes": 9935,
+            "latency_ms": 6.34
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "16b08a4f035a93aa57f52c551cf7246ee4b17a02a9963bb4711a5d27a24bf9d7",
+            "canonical_bytes": 25828,
+            "latency_ms": 12.88
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "73e5a8d70bf249a409a221386f67c117063d864931064520f2045e597017a0b1",
+            "canonical_bytes": 713200,
+            "latency_ms": 14.04
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f9d94cfb1e9c94bfcb88541c237fa091c5689104d9e6cf249e0cf6b7a522ced1",
+            "canonical_bytes": 1416142,
+            "latency_ms": 121.69
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f2f060d5eef2dff85d038e422e11dc88ac858074e048255dc2bb07cde112c5eb",
+            "canonical_bytes": 2802382,
+            "latency_ms": 13.8
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "cb459dd09feea643ea91022a4c88cc916b330b7b7e5ab9866ee3067f4e2f44c7",
-        "canonical_bytes": 12718,
-        "latency_ms": 1.99
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6ffef4b82a9ef37488cb2a51d2557707eb665d9eee74ded46ad9767be32a8d4e",
+            "canonical_bytes": 58674,
+            "latency_ms": 2.25
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d5ad3006e9a85ce85c16b16adb34c7009e39d5ae24544b949f2db46d8a898a58",
+            "canonical_bytes": 522465,
+            "latency_ms": 10.15
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "144ac31e92b35d23bdd5fd464e69539043e3870d3d6b93e8bfb925b0f6370b0a",
+            "canonical_bytes": 1158352,
+            "latency_ms": 24.34
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "01734fc0ee8277bb286713c694f86e6b6a4c791a46861139ddcff17474c01b17",
+            "canonical_bytes": 918729,
+            "latency_ms": 15.44
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "9e366cc6881b23366f39bbe207840e94a74c65621b5b523d03c186d4144e1410",
+            "canonical_bytes": 898148,
+            "latency_ms": 110.38
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "7a7b0d4583c042f18081e8533cb96404b6aced64ec7d637dfacc8922dbd78395",
+            "canonical_bytes": 3909036,
+            "latency_ms": 17.52
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "6c5bea41b6c0c816da14fa91069793d96118a4ec79b4d078ac73a455b6913f20",
-        "canonical_bytes": 13362,
-        "latency_ms": 1.79
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "5a6ce23b313d022ba28f3aef2c13e8f20f3b7f3990bc6cc33eba5e6b4e689bde",
+            "canonical_bytes": 51173,
+            "latency_ms": 1.99
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "8563af6db5e7ef1ed2908b5cb564cef9574ec323f89050da71b495e6a44ac63a",
+            "canonical_bytes": 453810,
+            "latency_ms": 9.68
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d3ef9741f7200cb4917b4b898a0deb74f9b3b9d8153f63b0a2345fa00bea4b68",
+            "canonical_bytes": 970169,
+            "latency_ms": 22.17
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e9726d28aea03f6036287afb6c7a779ae72c4a26048974804bdcd78b179feb1e",
+            "canonical_bytes": 973762,
+            "latency_ms": 16.4
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "452ff955df57d212c5cd4e45174ac1dda2cd5098fb212b6d55d62c8a4e42c47e",
+            "canonical_bytes": 775440,
+            "latency_ms": 117.36
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "11c046dfec8e009dc0ca5066e1c95f6139289f98730cef4c7692ed55e77d4084",
+            "canonical_bytes": 4430925,
+            "latency_ms": 22.06
+          }
+        }
       }
     },
     "eth_getFilterLogs": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "deea91e57461c4d3856ccfdcc4b6aa0a5a0122636fbca7867f2e845851e8d31e",
-        "canonical_bytes": 55730,
-        "latency_ms": 2.16
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "dba87311a5125421db3a6cd87753eb811c5c19860ad30ab5d46cf56d41dc02f7",
+            "canonical_bytes": 1071,
+            "latency_ms": 1.71
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "218de6a7ed29cd59ba46bf1657ba07a04ca363d379f17b1d207fe4a93b604333",
+            "canonical_bytes": 8026,
+            "latency_ms": 2.89
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d8a96be3dcafa35c7cee1ffb3c73d9d69ea66174e6f84d39b4a8cd37588fe273",
+            "canonical_bytes": 17656,
+            "latency_ms": 4.39
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "30ebba83d1fd257558427974afbba95370c37f35ac7d36a80eb797d1cd71cce9",
+            "canonical_bytes": 117060,
+            "latency_ms": 7.38
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b9d9d229f9eb2d90e80a7415fbe411925e01b76217bd9f21ca0b98c333736773",
+            "canonical_bytes": 80934,
+            "latency_ms": 18.99
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "13b7ae810721de841191f0c99eaaaaae3d5f30c900f6a86c28221b319cd37080",
+            "canonical_bytes": 282680,
+            "latency_ms": 3.4
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "3f5f71d9a1471b487a93929a742fe920a3a00c30c54dc8159d534bd16ae34228",
-        "canonical_bytes": 25706,
-        "latency_ms": 2.04
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "c80fc327d1dc35878b759ddfa9d5d78f987ce1b65bf03a2ab42eb0be2cd4bfdc",
+            "canonical_bytes": 994,
+            "latency_ms": 1.86
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d851d8b6854218d21422ac91f8c31301374836a80dac19c7cf5e886aa08e5aa3",
+            "canonical_bytes": 9935,
+            "latency_ms": 5.15
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "16b08a4f035a93aa57f52c551cf7246ee4b17a02a9963bb4711a5d27a24bf9d7",
+            "canonical_bytes": 25828,
+            "latency_ms": 12.34
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "73e5a8d70bf249a409a221386f67c117063d864931064520f2045e597017a0b1",
+            "canonical_bytes": 713200,
+            "latency_ms": 18.39
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f9d94cfb1e9c94bfcb88541c237fa091c5689104d9e6cf249e0cf6b7a522ced1",
+            "canonical_bytes": 1416142,
+            "latency_ms": 126.53
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "f2f060d5eef2dff85d038e422e11dc88ac858074e048255dc2bb07cde112c5eb",
+            "canonical_bytes": 2802382,
+            "latency_ms": 12.27
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "cb459dd09feea643ea91022a4c88cc916b330b7b7e5ab9866ee3067f4e2f44c7",
-        "canonical_bytes": 12718,
-        "latency_ms": 1.69
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6ffef4b82a9ef37488cb2a51d2557707eb665d9eee74ded46ad9767be32a8d4e",
+            "canonical_bytes": 58674,
+            "latency_ms": 2.04
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d5ad3006e9a85ce85c16b16adb34c7009e39d5ae24544b949f2db46d8a898a58",
+            "canonical_bytes": 522465,
+            "latency_ms": 10.24
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "144ac31e92b35d23bdd5fd464e69539043e3870d3d6b93e8bfb925b0f6370b0a",
+            "canonical_bytes": 1158352,
+            "latency_ms": 23.35
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "01734fc0ee8277bb286713c694f86e6b6a4c791a46861139ddcff17474c01b17",
+            "canonical_bytes": 918729,
+            "latency_ms": 16.05
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "9e366cc6881b23366f39bbe207840e94a74c65621b5b523d03c186d4144e1410",
+            "canonical_bytes": 898148,
+            "latency_ms": 119.78
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "7a7b0d4583c042f18081e8533cb96404b6aced64ec7d637dfacc8922dbd78395",
+            "canonical_bytes": 3909036,
+            "latency_ms": 16.85
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "6c5bea41b6c0c816da14fa91069793d96118a4ec79b4d078ac73a455b6913f20",
-        "canonical_bytes": 13362,
-        "latency_ms": 1.71
+        "variants_passed": 6,
+        "variants_total": 6,
+        "variants": {
+          "range_1_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "5a6ce23b313d022ba28f3aef2c13e8f20f3b7f3990bc6cc33eba5e6b4e689bde",
+            "canonical_bytes": 51173,
+            "latency_ms": 2.05
+          },
+          "range_10_addr": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "8563af6db5e7ef1ed2908b5cb564cef9574ec323f89050da71b495e6a44ac63a",
+            "canonical_bytes": 453810,
+            "latency_ms": 8.24
+          },
+          "range_25_addr_topic": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d3ef9741f7200cb4917b4b898a0deb74f9b3b9d8153f63b0a2345fa00bea4b68",
+            "canonical_bytes": 970169,
+            "latency_ms": 21.35
+          },
+          "range_20_usdc_transfer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "e9726d28aea03f6036287afb6c7a779ae72c4a26048974804bdcd78b179feb1e",
+            "canonical_bytes": 973762,
+            "latency_ms": 18.18
+          },
+          "range_200_usdc_approval": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "452ff955df57d212c5cd4e45174ac1dda2cd5098fb212b6d55d62c8a4e42c47e",
+            "canonical_bytes": 775440,
+            "latency_ms": 125.51
+          },
+          "range_5_unfiltered": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "11c046dfec8e009dc0ca5066e1c95f6139289f98730cef4c7692ed55e77d4084",
+            "canonical_bytes": 4430925,
+            "latency_ms": 19.21
+          }
+        }
       }
     },
     "debug_traceTransaction": {
       "30d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "fdc253cd3a135c2db9d47d4ee85595b7624737f84dc0e25beeeeb32b29320249",
-        "canonical_bytes": 6187,
-        "latency_ms": 13.27
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "callTracer_low_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "2522389d083d602fc5bb99a7f0705245d6b03a9412b4803f08eded8534e62d59",
+            "canonical_bytes": 225,
+            "latency_ms": 4.7
+          },
+          "callTracer_high_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "eeb4cbaff941b8792090cebadbd89059e8cb4e38b782daff58853b1533e7f22a",
+            "canonical_bytes": 6579,
+            "latency_ms": 38.46
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "0b7ec8197751a0f27807195ef9ccbd1947c64ec4d109ae0c3faf51f4f8b41db7",
+            "canonical_bytes": 396,
+            "latency_ms": 38.82
+          },
+          "prestateTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ec6f08e126ae3be575216b0a9a4c4324ca35e37fbc9e8d978be973aaf4a7442e",
+            "canonical_bytes": 34572,
+            "latency_ms": 2.53
+          }
+        }
       },
       "90d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "38b3ae62b2e0314fa7ef99aabbbec9a718553e97da08a356827b27889e36e4e6",
-        "canonical_bytes": 4229,
-        "latency_ms": 7.62
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "callTracer_low_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "548a9ce1f178fb21df395d867cdc1ee2e7866a3495f7dc42d7a32b5404bc974f",
+            "canonical_bytes": 178,
+            "latency_ms": 349.59
+          },
+          "callTracer_high_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b533f1f3c6aa295481fb88a1f9d0084605da2f35d956d912603039fd634e5081",
+            "canonical_bytes": 327081,
+            "latency_ms": 595.11
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "09e15b83857518790f50632e8f45bd4ca70d9d737a6323e664f0d67b8b3c8871",
+            "canonical_bytes": 318,
+            "latency_ms": 589.01
+          },
+          "prestateTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "39fc4a566b58be6523548e7771c6aa41b648a1d0d144a606b9a6fefdde9b5740",
+            "canonical_bytes": 87209,
+            "latency_ms": 11.16
+          }
+        }
       },
       "180d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "659acd3b567de89cd2bdb80cf350df634535e13d17d3824ade81eb0e292a8885",
-        "canonical_bytes": 11285,
-        "latency_ms": 22.46
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "callTracer_low_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "5a5aedf40c3baa556195c3f7f362db364c83bebc3e92e84fd1633bdd04ad4a47",
+            "canonical_bytes": 187,
+            "latency_ms": 70.71
+          },
+          "callTracer_high_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "22d570b5c96201277ad9411f612ac1a6983ac998957f7f213df21ec1dd215d1e",
+            "canonical_bytes": 415293,
+            "latency_ms": 863.69
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "73db39e2ee9fb0089910c75d4f494e0d6c5efaaaa3651d4587a86419ba19139a",
+            "canonical_bytes": 7038,
+            "latency_ms": 883.7
+          },
+          "prestateTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "d0b95488a7a049e4c32d6cfa570b873c03d7997d040fd2f6e8c26682e24798bc",
+            "canonical_bytes": 68399,
+            "latency_ms": 7.11
+          }
+        }
       },
       "400d": {
         "match": true,
         "status": "exact_match",
-        "sha256": "5af79213bf7da7f6e0a06b1ef9d5e01607d70540d50681b51c5ca791abb52296",
-        "canonical_bytes": 2178,
-        "latency_ms": 8.82
+        "variants_passed": 4,
+        "variants_total": 4,
+        "variants": {
+          "callTracer_low_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "6551cd988594b5483367eabfafc2fd9155ba73c985d7fb15805e9efeb0f859e5",
+            "canonical_bytes": 188,
+            "latency_ms": 109.68
+          },
+          "callTracer_high_gas": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "b2aa1fa2a6b5d0bdbb08bdde9a9f40d98efc6e54346824a75f977c25415d7ac5",
+            "canonical_bytes": 624656,
+            "latency_ms": 595.07
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "9157bf41da36df60238357ce73d16f2185e97598591c4faa5be7a81e094219e8",
+            "canonical_bytes": 11647,
+            "latency_ms": 647.27
+          },
+          "prestateTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "56886ba6e4025725dbc9e5706f561e15440e721ce438ce75ffdb927a3be5726e",
+            "canonical_bytes": 189211,
+            "latency_ms": 13.61
+          }
+        }
       }
     },
     "debug_traceBlockByNumber": {
       "30d": {
-        "match": true,
-        "status": "exact_match",
-        "sha256": "b07f9fa93fa245be6e20625f06a0dfa84cede0192fe01f5467b1fbbedb2e6817",
-        "canonical_bytes": 2476384,
-        "latency_ms": 554.43
+        "match": false,
+        "status": "variant_mismatch",
+        "variants_passed": 2,
+        "variants_total": 3,
+        "variants": {
+          "callTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "fdd62c45953ea6bf0f8323c5cfbe951a5d5d5e873e232a53535e623d99a84583",
+            "canonical_bytes": 66621,
+            "latency_ms": 86.08
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "2c0f829f8747adafe09687ea4e6dcf326986184454ba3a565b526f02b5144ff0",
+            "canonical_bytes": 8501,
+            "latency_ms": 42.02
+          },
+          "prestateTracer": {
+            "match": false,
+            "status": "mismatch",
+            "expected_sha256": "fb18db2f8ea8f6c7f3c56c6af7de6e1573429a083e06a4bd9f05ab1c30d43362",
+            "actual_sha256": "1cee3f8703aac33593ca92abd3cafbcfac8e71c6d760773f2b1c7326558a8a01",
+            "diffs": [
+              {
+                "path": "$[4].result.0x1828fff0254d862ae855ad1594bfeaa6f9a77b0f",
+                "kind": "missing_key",
+                "expected": {
+                  "balance": "0x0"
+                }
+              },
+              {
+                "path": "$[9].result.0x6d6a3c12d19e288e96e9711fb1942a9dd4f46c34",
+                "kind": "missing_key",
+                "expected": {
+                  "balance": "0x0"
+                }
+              }
+            ],
+            "latency_ms": 48.39
+          }
+        }
       },
       "90d": {
-        "match": true,
-        "status": "exact_match",
-        "sha256": "df8553aca4b20fd9185c6e82c252d04307bb915458520dad59d779e2dd1c9086",
-        "canonical_bytes": 1850478,
-        "latency_ms": 456.46
+        "match": false,
+        "status": "variant_mismatch",
+        "variants_passed": 2,
+        "variants_total": 3,
+        "variants": {
+          "callTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "aa6ff9e520086e2b7fc674c342eae1636a972870c69b43910b9418de6494fc07",
+            "canonical_bytes": 2426526,
+            "latency_ms": 650.58
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "ff5306675e14a0c843ff55110b6f9485246fa733070b291a4cc06f27a16b940d",
+            "canonical_bytes": 162984,
+            "latency_ms": 659.25
+          },
+          "prestateTracer": {
+            "match": false,
+            "status": "mismatch",
+            "expected_sha256": "bc43083a389751b12f66bbbcb63dae4530ebf7ec1a7cb2662b4aa2cac1cf33f2",
+            "actual_sha256": "125ca6909dfcbfb64aa4e2b87b5e74598b7310c9ed6e82682d867ec17c63afd4",
+            "diffs": [],
+            "latency_ms": 734.13
+          }
+        }
       },
       "180d": {
-        "match": true,
-        "status": "exact_match",
-        "sha256": "8ab98b530f401a0798a8e2bfa106d4f632af08726734675c835372a613a412d6",
-        "canonical_bytes": 4423673,
-        "latency_ms": 840.7
+        "match": false,
+        "status": "variant_mismatch",
+        "variants_passed": 2,
+        "variants_total": 3,
+        "variants": {
+          "callTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "7d2ca70f4661e6449017e55ac2e071098e6d07e31652e5294b7cd453418eaf1a",
+            "canonical_bytes": 3120851,
+            "latency_ms": 966.44
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "2d11304cf9fcd647f2f371ee00b7868ce49f4994477e4313241cd3fbb9b4587a",
+            "canonical_bytes": 244289,
+            "latency_ms": 909.25
+          },
+          "prestateTracer": {
+            "match": false,
+            "status": "mismatch",
+            "expected_sha256": "8785ae5ddf64117298dd62d3d07556ec91bab7bd655d96f10ed30435520c39f3",
+            "actual_sha256": "4f5193462d16ce2e1c4e99078f54bd751e484cf166a4720fa93f40e91f725fd5",
+            "diffs": [],
+            "latency_ms": 966.99
+          }
+        }
       },
       "400d": {
-        "match": true,
-        "status": "exact_match",
-        "sha256": "4d59e23b849344002dfd0bfb4c9f6312ee83ca8f6d99374cc0d8f141c1ac93d3",
-        "canonical_bytes": 3958204,
-        "latency_ms": 1070.66
+        "match": false,
+        "status": "variant_mismatch",
+        "variants_passed": 2,
+        "variants_total": 3,
+        "variants": {
+          "callTracer": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "811d70320c9e9d04c2f46c27529695b8085ac11fe3a6a83219be59a5d43792cc",
+            "canonical_bytes": 8616974,
+            "latency_ms": 1767.67
+          },
+          "callTracer_top_only": {
+            "match": true,
+            "status": "exact_match",
+            "sha256": "cfdd0ef5464148a85e9a8924a4b6315193a0d1040a0a092c8a70002562ce4b80",
+            "canonical_bytes": 449620,
+            "latency_ms": 1638.92
+          },
+          "prestateTracer": {
+            "match": false,
+            "status": "mismatch",
+            "expected_sha256": "47ea37c2facbc57463f96fbbd854e187234db002150726be92f4cfa4cb3d1d96",
+            "actual_sha256": "5487ed2b7a3ef9943628af8aa24ea41fa98715a98af119c2ef332be1c6a8bd26",
+            "diffs": [],
+            "latency_ms": 1777.78
+          }
+        }
       }
     },
     "trace_block": {
       "30d": {
         "match": true,
-        "status": "schema_valid_reference_unsupported",
-        "detail": "valid schema (3732 traces)",
-        "sha256": "94d93fbc879cde390505e9997ddad3fbe42511f84c547e513203c5a509d22097",
-        "canonical_bytes": 3538832,
-        "latency_ms": 467.87
+        "status": "exact_match",
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "schema_valid_reference_unsupported",
+            "detail": "valid schema (124 traces)",
+            "sha256": "91336cffa094783da32845eebb254900084933ffc4611da04bb89316645d1333",
+            "canonical_bytes": 99350,
+            "latency_ms": 90.43
+          }
+        }
       },
       "90d": {
         "match": true,
-        "status": "schema_valid_reference_unsupported",
-        "detail": "valid schema (2802 traces)",
-        "sha256": "9ea73ca7b94c3ed3be5a2216d6cea68743dd0c0c2856baf355c30e7f2ac4ebbe",
-        "canonical_bytes": 2651386,
-        "latency_ms": 371.88
+        "status": "exact_match",
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "schema_valid_reference_unsupported",
+            "detail": "valid schema (5502 traces)",
+            "sha256": "fe3b56aac316ed1dd1cec325eb2f9dae74f781cd4d81440ff10cd12babcae9f6",
+            "canonical_bytes": 4018738,
+            "latency_ms": 694.55
+          }
+        }
       },
       "180d": {
         "match": true,
-        "status": "schema_valid_reference_unsupported",
-        "detail": "valid schema (6739 traces)",
-        "sha256": "0f713c41cca950dbfe3d4f52eac36e18c3d7d64b245289c85048e0232b496e92",
-        "canonical_bytes": 6348445,
-        "latency_ms": 724.62
+        "status": "exact_match",
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "schema_valid_reference_unsupported",
+            "detail": "valid schema (6377 traces)",
+            "sha256": "84978bba6ac2e175d0770f9e617425ae94bbaea429c15c2a2a78f71ad7ad254b",
+            "canonical_bytes": 4941821,
+            "latency_ms": 915.1
+          }
+        }
       },
       "400d": {
         "match": true,
-        "status": "schema_valid_reference_unsupported",
-        "detail": "valid schema (6156 traces)",
-        "sha256": "d1adc8f570913472c8f6300bcc003ff362e7bb2cb09901acda533908a09683fb",
-        "canonical_bytes": 5739169,
-        "latency_ms": 789.37
+        "status": "exact_match",
+        "variants_passed": 1,
+        "variants_total": 1,
+        "variants": {
+          "default": {
+            "match": true,
+            "status": "schema_valid_reference_unsupported",
+            "detail": "valid schema (16206 traces)",
+            "sha256": "bb8e856abad211e35e2e776cb8e37ac0d2bd47ce7e83c2faaa86b5834c09b9f9",
+            "canonical_bytes": 13272895,
+            "latency_ms": 1652.42
+          }
+        }
       }
     }
   }
