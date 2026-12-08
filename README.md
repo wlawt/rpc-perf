@@ -8,12 +8,12 @@ Designed as a reproducible, auditable eval loop so engineers and coding agents c
 
 - **Blocks & Fees**: `eth_feeHistory` (`5`/`50`/`256`/`1024` blocks), `eth_getBlockByHash` (`fullTransactions=false/true`), `eth_getBlockByNumber` (`fullTransactions=false/true`), `eth_getBlockReceipts`, `eth_getBlockTransactionCountByHash`, `eth_getBlockTransactionCountByNumber`
 - **State**: `eth_getBalance` (`sender`/`alt_sender`/`contract`), `eth_getStorageAt` (`usdc_impl`/`block_contract_slot0`/`usdc_slot0`), `eth_getTransactionCount` (`sender`/`alt_sender`/`contract`), `eth_getCode` (`usdc_proxy`/`block_contract`/`multicall3`)
-- **Execution**: `eth_call` (`usdc_total_supply`/`usdc_balance_of`/`usdc_symbol`/`multicall3_batch`), `eth_simulateV1` (`single_block_1call`/`single_block_3calls`/`multi_block_3blocks`)
+- **Execution**: `eth_call` (`usdc_total_supply`/`usdc_balance_of`/`multicall3_batch_20`/`uniswap_v3_quote_10eth`/`uniswap_v3_quote_500eth`/`state_override_quote`), `eth_simulateV1` (`single_block_1call`/`single_block_3calls`/`multi_block_3blocks`)
 - **Transactions & Receipts**: `eth_getTransactionByHash`, `eth_getTransactionByBlockHashAndIndex`, `eth_getTransactionByBlockNumberAndIndex`, `eth_getTransactionReceipt` (each cycling `default_tx`, `high_gas_tx`, `low_gas_tx`)
 - **Logs & Filters**: `eth_getLogs` and `eth_getFilterLogs` (6 variants: `range_1_addr`, `range_10_addr`, `range_25_addr_topic`, `range_20_usdc_transfer`, `range_200_usdc_approval`, `range_5_unfiltered`)
 - **Tracing**: `debug_traceTransaction` (`callTracer_low_gas`/`callTracer_high_gas`/`callTracer_top_only`/`prestateTracer`), `debug_traceBlockByNumber` (`callTracer`/`callTracer_top_only`/`prestateTracer`), `trace_block`
 
-Each RPC is tested across 4 pinned historical ages in `fixtures/base_mainnet.json`: **30d**, **90d**, **180d**, and **400d**. Each age bucket uses a **20-block pool mixing XEN-heavy blocks** (`cbXEN`/`XENFT` high-gas batch-mint blocks) **with deterministic pseudo-random blocks** (`--xen-ratio 0.5`), cycling across `(block, query_variant)` pairs so perf runs exercise diverse block sizes, log ranges, call complexities, and tracer workloads instead of hitting cached single-key responses.
+Each RPC is tested across 4 pinned historical ages in `fixtures/base_mainnet.json`: **30d**, **90d**, **180d**, and **400d**. Each age bucket uses a **100-block pool spread across ±50,000 blocks** (~28h window), mixing **XEN-heavy blocks** (`cbXEN`/`XENFT` high-gas batch-mint blocks) **with deterministic pseudo-random blocks** (`--xen-ratio 0.5`). Perf runs deterministically shuffle `(block, query_variant)` pairs (up to 600 unique queries per bucket) to minimize OS page-cache, read-ahead, and RPC LRU warming.
 
 ## Quick Start
 
@@ -76,7 +76,7 @@ tests/                      # Unit tests (stats, correctness, compare, safety)
   ```
 - To inspect or reproduce any individual `(method, age)` call with `curl` or `cast`:
   ```bash
-  ./scripts/curl_examples.sh candidate eth_call 90d multicall3_batch
+  ./scripts/curl_examples.sh candidate eth_call 90d uniswap_v3_quote_500eth
   ./scripts/cast_examples.sh candidate eth_getLogs 180d range_200_usdc_approval
   ```
 

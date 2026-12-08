@@ -211,22 +211,33 @@ async def _discover_xen_blocks(
     client: RpcClient,
     base_num: int,
     scan_radius: int = DEFAULT_XEN_SCAN_RADIUS,
+    min_heavy_blocks: int = 0,
 ) -> list[tuple[int, int]]:
-    """Find blocks with XEN activity near base_num, sorted by (xen_log_count desc, block_num asc)."""
+    """Find blocks with XEN activity near base_num, expanding outward from base_num."""
     counts: Counter[int] = Counter()
-    start = max(1, base_num - scan_radius)
-    end = base_num + scan_radius
     chunk = 2000
-    for cur in range(start, end, chunk):
-        hi = min(end, cur + chunk - 1)
+    # Expand outward from base_num so we find nearby XEN blocks quickly without scanning all chunks
+    offsets: list[int] = [0]
+    step = chunk
+    while step <= scan_radius:
+        offsets.append(-step)
+        offsets.append(step)
+        step += chunk
+    for off in offsets:
+        lo = max(1, base_num + off)
+        hi = lo + chunk - 1
         res = await client.call(
             "eth_getLogs",
-            [{"fromBlock": hex(cur), "toBlock": hex(hi), "address": list(BASE_XEN_ADDRESSES)}],
+            [{"fromBlock": hex(lo), "toBlock": hex(hi), "address": list(BASE_XEN_ADDRESSES)}],
         )
         if res.ok and isinstance(res.result, list):
             for log in res.result:
                 if isinstance(log, dict) and log.get("blockNumber"):
                     counts[_hex_to_int(str(log["blockNumber"]))] += 1
+        if min_heavy_blocks > 0:
+            heavy = sum(1 for c in counts.values() if c >= 50)
+            if heavy >= min_heavy_blocks:
+                break
     return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
@@ -265,7 +276,9 @@ async def discover_fixtures(
             seen_blocks: set[int] = set()
 
             if xen_target > 0:
-                xen_candidates = await _discover_xen_blocks(client, base_num, xen_scan_radius)
+                xen_candidates = await _discover_xen_blocks(
+                    client, base_num, xen_scan_radius, min_heavy_blocks=xen_target * 2
+                )
                 for cand_num, xen_logs in xen_candidates:
                     if len(xen_pool) >= xen_target:
                         break

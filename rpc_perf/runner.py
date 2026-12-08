@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import random
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Sequence
@@ -480,9 +481,20 @@ async def _run_perf_bucket(
     hashes_by_query: dict[tuple[int, str], set[str]] = {}
     seen_queries: set[tuple[int, str]] = set()
 
+    # Stratified cold-cache schedule: each variant gets equal samples while jumping randomly across all pool blocks
+    rng = random.Random(f"{method}:{len(pool)}:{len(variants)}")
+    shuffled_pools: dict[str, list[int]] = {}
+    for v in variants:
+        idxs = list(range(len(pool)))
+        rng.shuffle(idxs)
+        shuffled_pools[v] = idxs
+    schedule: list[tuple[int, str]] = [
+        (shuffled_pools[variants[i % len(variants)]][(i // len(variants)) % len(pool)], variants[i % len(variants)])
+        for i in range(samples)
+    ]
+
     async def _one(idx: int) -> None:
-        variant = variants[idx % len(variants)]
-        pool_idx = (idx // len(variants)) % len(pool)
+        pool_idx, variant = schedule[idx]
         sample = pool[pool_idx]
         query_key = (pool_idx, variant)
         seen_queries.add(query_key)

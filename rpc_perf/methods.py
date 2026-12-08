@@ -7,13 +7,20 @@ from typing import Any
 from rpc_perf.config import (
     ALL_METHODS,
     BASE_MULTICALL3_ADDRESS,
+    BASE_UNISWAP_V3_QUOTER_V2,
     BASE_USDC_ADDRESS,
+    BASE_WETH_ADDRESS,
+    BASE_XEN_ADDRESSES,
     ERC20_APPROVAL_TOPIC,
     ERC20_BALANCE_OF_SELECTOR,
     ERC20_DECIMALS_DATA,
     ERC20_SYMBOL_DATA,
     ERC20_TRANSFER_TOPIC,
     MULTICALL3_AGGREGATE3_SELECTOR,
+    MULTICALL3_GET_BLOCK_NUMBER_DATA,
+    MULTICALL3_GET_ETH_BALANCE_SELECTOR,
+    UNISWAP_V3_QUOTE_EXACT_INPUT_SINGLE_SELECTOR,
+    XEN_GLOBAL_RANK_DATA,
 )
 
 METHOD_VARIANTS: dict[str, tuple[str, ...]] = {
@@ -27,7 +34,14 @@ METHOD_VARIANTS: dict[str, tuple[str, ...]] = {
     "eth_getStorageAt": ("usdc_impl", "block_contract_slot0", "usdc_slot0"),
     "eth_getTransactionCount": ("sender", "alt_sender", "contract"),
     "eth_getCode": ("usdc_proxy", "block_contract", "multicall3"),
-    "eth_call": ("usdc_total_supply", "usdc_balance_of", "usdc_symbol", "multicall3_batch"),
+    "eth_call": (
+        "usdc_total_supply",
+        "usdc_balance_of",
+        "multicall3_batch_20",
+        "uniswap_v3_quote_10eth",
+        "uniswap_v3_quote_500eth",
+        "state_override_quote",
+    ),
     "eth_simulateV1": ("single_block_1call", "single_block_3calls", "multi_block_3blocks"),
     "eth_getTransactionByHash": ("default_tx", "high_gas_tx", "low_gas_tx"),
     "eth_getTransactionByBlockHashAndIndex": ("default_tx", "high_gas_tx", "low_gas_tx"),
@@ -80,6 +94,28 @@ def _pad_uint(value: int) -> str:
 def _encode_balance_of(address: str) -> str:
     """ABI-encode ERC-20 balanceOf(address)."""
     return ERC20_BALANCE_OF_SELECTOR + _pad_address(address)
+
+
+def _encode_get_eth_balance(address: str) -> str:
+    """ABI-encode Multicall3.getEthBalance(address)."""
+    return MULTICALL3_GET_ETH_BALANCE_SELECTOR + _pad_address(address)
+
+
+def _encode_uniswap_v3_quote_single(
+    token_in: str,
+    token_out: str,
+    amount_in: int,
+    fee: int,
+) -> str:
+    """ABI-encode Uniswap V3 QuoterV2.quoteExactInputSingle((address,address,uint256,uint24,uint160))."""
+    return (
+        UNISWAP_V3_QUOTE_EXACT_INPUT_SINGLE_SELECTOR
+        + _pad_address(token_in)
+        + _pad_address(token_out)
+        + _pad_uint(amount_in)
+        + _pad_uint(fee)
+        + _pad_uint(0)
+    )
 
 
 def _encode_multicall3_aggregate3(calls: list[tuple[str, bool, str]]) -> str:
@@ -227,9 +263,8 @@ def build_rpc_params(
             return [{"to": call_to, "data": call_data}, block_hex]
         if selected == "usdc_balance_of":
             return [{"to": BASE_USDC_ADDRESS, "data": _encode_balance_of(sender)}, block_hex]
-        if selected == "usdc_symbol":
-            return [{"to": BASE_USDC_ADDRESS, "data": ERC20_SYMBOL_DATA}, block_hex]
-        if selected == "multicall3_batch":
+        if selected == "multicall3_batch_20":
+            xen_token = BASE_XEN_ADDRESSES[0]
             batch_data = _encode_multicall3_aggregate3(
                 [
                     (BASE_USDC_ADDRESS, True, call_data),
@@ -237,9 +272,43 @@ def build_rpc_params(
                     (BASE_USDC_ADDRESS, True, ERC20_SYMBOL_DATA),
                     (BASE_USDC_ADDRESS, True, _encode_balance_of(sender)),
                     (BASE_USDC_ADDRESS, True, _encode_balance_of(alt_sender)),
+                    (BASE_USDC_ADDRESS, True, _encode_balance_of(block_contract)),
+                    (BASE_USDC_ADDRESS, True, _encode_balance_of(BASE_WETH_ADDRESS)),
+                    (BASE_USDC_ADDRESS, True, _encode_balance_of(BASE_UNISWAP_V3_QUOTER_V2)),
+                    (BASE_WETH_ADDRESS, True, call_data),
+                    (BASE_WETH_ADDRESS, True, ERC20_SYMBOL_DATA),
+                    (BASE_WETH_ADDRESS, True, _encode_balance_of(sender)),
+                    (BASE_WETH_ADDRESS, True, _encode_balance_of(alt_sender)),
+                    (BASE_WETH_ADDRESS, True, _encode_balance_of(block_contract)),
+                    (BASE_WETH_ADDRESS, True, _encode_balance_of(BASE_USDC_ADDRESS)),
+                    (xen_token, True, call_data),
+                    (xen_token, True, XEN_GLOBAL_RANK_DATA),
+                    (xen_token, True, _encode_balance_of(sender)),
+                    (BASE_MULTICALL3_ADDRESS, True, _encode_get_eth_balance(sender)),
+                    (BASE_MULTICALL3_ADDRESS, True, _encode_get_eth_balance(alt_sender)),
+                    (BASE_MULTICALL3_ADDRESS, True, MULTICALL3_GET_BLOCK_NUMBER_DATA),
                 ]
             )
             return [{"to": BASE_MULTICALL3_ADDRESS, "data": batch_data}, block_hex]
+        if selected == "uniswap_v3_quote_10eth":
+            data = _encode_uniswap_v3_quote_single(
+                BASE_WETH_ADDRESS, BASE_USDC_ADDRESS, 10 * 10**18, 500
+            )
+            return [{"to": BASE_UNISWAP_V3_QUOTER_V2, "data": data}, block_hex]
+        if selected == "uniswap_v3_quote_500eth":
+            data = _encode_uniswap_v3_quote_single(
+                BASE_WETH_ADDRESS, BASE_USDC_ADDRESS, 500 * 10**18, 500
+            )
+            return [{"to": BASE_UNISWAP_V3_QUOTER_V2, "data": data}, block_hex]
+        if selected == "state_override_quote":
+            data = _encode_uniswap_v3_quote_single(
+                BASE_WETH_ADDRESS, BASE_USDC_ADDRESS, 10 * 10**18, 500
+            )
+            return [
+                {"from": sender, "to": BASE_UNISWAP_V3_QUOTER_V2, "data": data},
+                block_hex,
+                {sender: {"balance": hex(1000 * 10**18)}},
+            ]
 
     if method == "eth_simulateV1":
         # Pin blockOverrides.time so Base 2s block-time defaults match across clients

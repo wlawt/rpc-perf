@@ -67,10 +67,17 @@ def test_eth_call_multicall3_and_balance_of() -> None:
     assert bal[0]["data"].startswith("0x70a08231"), "usdc_balance_of must use balanceOf selector"
     assert len(bal[0]["data"]) == 2 + 8 + 64, "balanceOf calldata must be 36 bytes"
 
-    mc = build_rpc_params("eth_call", s, variant="multicall3_batch")
-    assert mc[0]["to"] == BASE_MULTICALL3_ADDRESS, "multicall3_batch must target Multicall3"
-    assert mc[0]["data"].startswith("0x82ad56cb"), "multicall3_batch must use aggregate3 selector"
-    assert len(bytes.fromhex(mc[0]["data"][2:])) > 400, "multicall3_batch should encode 5 calls"
+    mc = build_rpc_params("eth_call", s, variant="multicall3_batch_20")
+    assert mc[0]["to"] == BASE_MULTICALL3_ADDRESS, "multicall3_batch_20 must target Multicall3"
+    assert mc[0]["data"].startswith("0x82ad56cb"), "multicall3_batch_20 must use aggregate3 selector"
+    assert len(bytes.fromhex(mc[0]["data"][2:])) > 1500, "multicall3_batch_20 should encode 20 calls"
+
+    q10 = build_rpc_params("eth_call", s, variant="uniswap_v3_quote_10eth")
+    q500 = build_rpc_params("eth_call", s, variant="uniswap_v3_quote_500eth")
+    so = build_rpc_params("eth_call", s, variant="state_override_quote")
+    assert q10[0]["data"].startswith("0xc6a5026a"), "uniswap_v3_quote_10eth must use quoteExactInputSingle"
+    assert q500[0]["data"] != q10[0]["data"], "500 ETH quote calldata must differ from 10 ETH"
+    assert len(so) == 3 and isinstance(so[2], dict), "state_override_quote must include stateOverride map"
 
 
 def test_debug_trace_variants_use_distinct_txs_and_tracers() -> None:

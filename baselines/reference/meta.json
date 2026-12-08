@@ -2,7 +2,7 @@
   "schema_version": 1,
   "target": "reference",
   "label": "reference",
-  "fixture_sha256": "8d600ffb9f743636ba73b6eaa899a2379bb9bc793dc1c2a2ca6a5cf4b5cd62f9",
+  "fixture_sha256": "49a72405cdeca3a1ff8dde8ab5bc8dd10cb5a08cd8ecec77091ee2216407311f",
   "methods": [
     "eth_feeHistory",
     "eth_getBlockByHash",
@@ -37,8 +37,8 @@
   "concurrency": 5,
   "http_version": "HTTP/1.1",
   "correctness_only": false,
-  "started_at_utc": "2026-12-08T14:41:26Z",
-  "started_at_est": "2026-12-08T09:41:26-05:00",
-  "finished_at_utc": "2026-12-08T14:46:41Z",
-  "finished_at_est": "2026-12-08T09:46:41-05:00"
+  "started_at_utc": "2026-12-08T15:09:21Z",
+  "started_at_est": "2026-12-08T10:09:21-05:00",
+  "finished_at_utc": "2026-12-08T15:15:15Z",
+  "finished_at_est": "2026-12-08T10:15:15-05:00"
 }
