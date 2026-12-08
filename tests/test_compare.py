@@ -106,3 +106,46 @@ def test_compare_warns_on_provisional_baseline_without_hard_failing_perf(tmp_pat
     assert comp["baseline_label"] == "base", "baseline_label must fall back to directory name"
     assert comp["candidate_label"] == "cand", "candidate_label must fall back to directory name"
     assert "`base` → `cand`" in md, "markdown report must display baseline -> candidate labels"
+
+
+def test_compare_reports_v2_variant_correctness_failures(tmp_path: Path) -> None:
+    """Verify v2 per-variant correctness entries are audited individually."""
+    base = tmp_path / "base"
+    cand = tmp_path / "cand"
+    _write_run(base, samples=1000, p95_ms=100.0)
+    _write_run(cand, samples=1000, p95_ms=95.0)
+    (cand / "correctness.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "results": {
+                    "eth_getLogs": {
+                        "30d": {
+                            "match": False,
+                            "status": "variant_mismatch",
+                            "variants_passed": 1,
+                            "variants_total": 2,
+                            "variants": {
+                                "range_1_addr": {"match": True, "status": "exact_match"},
+                                "range_200_usdc_approval": {
+                                    "match": False,
+                                    "status": "mismatch",
+                                    "diffs": [{"path": "$[0]", "kind": "value_mismatch"}],
+                                },
+                            },
+                        }
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    comp = compare_runs(base, cand)
+    assert comp["passed"] is False, "single variant mismatch must fail comparison"
+    assert comp["correctness_passed"] == 1, "expected 1 passing variant"
+    assert comp["correctness_total"] == 2, "expected 2 total variants"
+    assert comp["correctness_failures"][0]["variant"] == "range_200_usdc_approval", (
+        "failure entry must name the failing variant"
+    )
+    md = render_markdown_report(comp)
+    assert "range_200_usdc_approval" in md, "markdown report must include failing variant name"

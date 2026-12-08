@@ -66,19 +66,38 @@ def compare_runs(
     correctness_passed = 0
     for method, age_map in (cand_corr or {}).get("results", {}).items():
         for age_key, entry in age_map.items():
-            correctness_total += 1
-            if entry.get("match") is True:
-                correctness_passed += 1
+            variants_map = entry.get("variants") if isinstance(entry, dict) else None
+            if isinstance(variants_map, dict):
+                for variant_name, v_entry in variants_map.items():
+                    correctness_total += 1
+                    if v_entry.get("match") is True:
+                        correctness_passed += 1
+                    else:
+                        correctness_failures.append(
+                            {
+                                "method": method,
+                                "age": age_key,
+                                "variant": variant_name,
+                                "status": v_entry.get("status"),
+                                "error_category": v_entry.get("error_category"),
+                                "diffs_count": len(v_entry.get("diffs", [])),
+                            }
+                        )
             else:
-                correctness_failures.append(
-                    {
-                        "method": method,
-                        "age": age_key,
-                        "status": entry.get("status"),
-                        "error_category": entry.get("error_category"),
-                        "diffs_count": len(entry.get("diffs", [])),
-                    }
-                )
+                correctness_total += 1
+                if entry.get("match") is True:
+                    correctness_passed += 1
+                else:
+                    correctness_failures.append(
+                        {
+                            "method": method,
+                            "age": age_key,
+                            "variant": "default",
+                            "status": entry.get("status"),
+                            "error_category": entry.get("error_category"),
+                            "diffs_count": len(entry.get("diffs", [])),
+                        }
+                    )
 
     # 2. Perf audit per method and per (method, age)
     method_comparisons: dict[str, Any] = {}
@@ -184,11 +203,11 @@ def render_markdown_report(comparison: dict[str, Any]) -> str:
     if comparison["correctness_failures"]:
         lines.append("")
         lines.append("## Correctness Failures")
-        lines.append("| Method | Age | Status | Error | Diffs |")
-        lines.append("| --- | --- | --- | --- | --- |")
+        lines.append("| Method | Age | Variant | Status | Error | Diffs |")
+        lines.append("| --- | --- | --- | --- | --- | --- |")
         for f in comparison["correctness_failures"]:
             lines.append(
-                f"| `{f['method']}` | {f['age']} | `{f['status']}` | `{f.get('error_category') or '-'}` | {f['diffs_count']} |"
+                f"| `{f['method']}` | {f['age']} | `{f.get('variant', 'default')}` | `{f['status']}` | `{f.get('error_category') or '-'}` | {f['diffs_count']} |"
             )
 
     if comparison["by_method"]:
@@ -276,7 +295,27 @@ def render_baseline_markdown(run_dir: Path) -> str:
                     )
             lines.append(f"| `{method}` | " + " | ".join(cells) + " |")
 
-    # 3. Correctness golden snapshot summary
+    # 3. Latency breakdown by method & query variant (for multi-variant RPCs)
+    by_method_variant = perf.get("by_method_variant", {})
+    multi_variants = [
+        (method, vmap) for method, vmap in by_method_variant.items() if len(vmap) > 1
+    ]
+    if multi_variants:
+        lines.append("")
+        lines.append("## Latency by Method & Query Variant (ms)")
+        lines.append("")
+        lines.append("| Method | Variant | n_ok | err% | p50 | p95 | p999 | max |")
+        lines.append("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for method, vmap in multi_variants:
+            for variant, vs in vmap.items():
+                err_pct = f"{vs.get('error_rate', 0.0) * 100:.1f}%"
+                lines.append(
+                    f"| `{method}` | `{variant}` | {vs.get('n_ok', 0)} | {err_pct} | "
+                    f"{_fmt_ms(vs.get('p50_ms'))} | {_fmt_ms(vs.get('p95_ms'))} | "
+                    f"{_fmt_ms(vs.get('p999_ms'))} | {_fmt_ms(vs.get('max_ms'))} |"
+                )
+
+    # 4. Correctness golden snapshot summary
     corr_results = corr.get("results", {})
     if corr_results:
         lines.append("")
@@ -291,7 +330,14 @@ def render_baseline_markdown(run_dir: Path) -> str:
             for age in ages:
                 e = age_map.get(age, {})
                 st = e.get("status", "-")
-                if st == "ok":
+                v_total = e.get("variants_total")
+                v_ok = e.get("variants_ok")
+                if isinstance(v_total, int) and v_total > 1:
+                    if st == "ok":
+                        cells.append(f"ok ({v_ok}/{v_total} variants)")
+                    else:
+                        cells.append(f"`{st}` ({v_ok}/{v_total})")
+                elif st == "ok":
                     sha = str(e.get("sha256", ""))[:8]
                     sz = e.get("canonical_bytes", 0)
                     cells.append(f"ok (`{sha}`, {sz}B)")

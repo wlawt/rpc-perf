@@ -19,6 +19,7 @@ from rpc_perf.config import (
     DEFAULT_SAMPLES,
     DEFAULT_TIMEOUT_S,
     INLINE_PAYLOAD_MAX_BYTES,
+    MAX_GZIP_PAYLOAD_BYTES,
 )
 from rpc_perf.correctness import (
     canonical_sha256,
@@ -29,7 +30,7 @@ from rpc_perf.correctness import (
     validate_trace_block_schema,
 )
 from rpc_perf.discover import load_fixtures
-from rpc_perf.methods import build_rpc_params
+from rpc_perf.methods import build_rpc_params, get_method_variants
 from rpc_perf.stats import summarize_latencies
 
 EST = timezone(timedelta(hours=-5))
@@ -55,8 +56,9 @@ async def _invoke_method(
     client: RpcClient,
     method: str,
     sample: dict[str, Any],
+    variant: str | None = None,
 ) -> RpcCallResult:
-    params = build_rpc_params(method, sample)
+    params = build_rpc_params(method, sample, variant=variant)
     if method == "eth_getFilterLogs":
         return await client.call_filter_logs(params[0])
     return await client.call(method, params)
@@ -249,28 +251,35 @@ async def run_suite(
     ) as client:
         http_version = await client.warmup()
 
-        # 1. Correctness pass (1 deterministic call per method x age using pool[0])
+        # 1. Correctness pass (1 deterministic call per method x age x variant using pool[0])
         for method in methods:
             correctness_results.setdefault(method, {})
+            variants = get_method_variants(method)
             for age_key in age_keys:
                 if resume and age_key in correctness_results[method]:
                     continue
                 sample = fixtures["ages"][age_key]["pool"][0]
-                res = await _invoke_method(client, method, sample)
-                entry = _build_correctness_entry(
+                variant_entries: dict[str, Any] = {}
+                for variant in variants:
+                    res = await _invoke_method(client, method, sample, variant=variant)
+                    variant_entries[variant] = _build_correctness_entry(
+                        target=target,
+                        method=method,
+                        age_key=age_key,
+                        variant=variant,
+                        res=res,
+                        output_dir=output_dir,
+                        ref_correctness=ref_correctness,
+                        reference_dir=reference_dir,
+                    )
+                correctness_results[method][age_key] = _summarize_correctness_variants(
                     target=target,
-                    method=method,
-                    age_key=age_key,
-                    res=res,
-                    output_dir=output_dir,
-                    ref_correctness=ref_correctness,
-                    reference_dir=reference_dir,
+                    variant_entries=variant_entries,
                 )
-                correctness_results[method][age_key] = entry
                 _atomic_write_json(
                     correctness_path,
                     {
-                        "schema_version": 1,
+                        "schema_version": 2,
                         "target": target,
                         "fixture_sha256": fixture_sha,
                         "results": correctness_results,
@@ -330,11 +339,69 @@ async def run_suite(
     }
 
 
+def _lookup_ref_variant(
+    ref_correctness: dict[str, Any],
+    method: str,
+    age_key: str,
+    variant: str,
+) -> dict[str, Any] | None:
+    age_entry = ref_correctness.get(method, {}).get(age_key)
+    if not isinstance(age_entry, dict):
+        return None
+    variants_map = age_entry.get("variants")
+    if isinstance(variants_map, dict):
+        return variants_map.get(variant)
+    return age_entry
+
+
+def _summarize_correctness_variants(
+    *,
+    target: str,
+    variant_entries: dict[str, Any],
+) -> dict[str, Any]:
+    """Aggregate per-variant correctness entries into a bucket summary."""
+    total = len(variant_entries)
+    if target == "reference":
+        statuses = [e.get("status") for e in variant_entries.values()]
+        ok_count = sum(1 for s in statuses if s == "ok")
+        if ok_count == total:
+            agg_status = "ok"
+        elif all(s == "reference_unsupported" for s in statuses):
+            agg_status = "reference_unsupported"
+        elif all(s == "stateful_filter_dropped" for s in statuses):
+            agg_status = "stateful_filter_dropped"
+        else:
+            agg_status = "partial_error"
+        summary: dict[str, Any] = {
+            "status": agg_status,
+            "variants_ok": ok_count,
+            "variants_total": total,
+            "variants": variant_entries,
+        }
+        if total == 1:
+            only = next(iter(variant_entries.values()))
+            for k in ("sha256", "canonical_bytes"):
+                if k in only:
+                    summary[k] = only[k]
+        return summary
+
+    passed_count = sum(1 for e in variant_entries.values() if e.get("match") is True)
+    all_match = passed_count == total
+    return {
+        "match": all_match,
+        "status": "exact_match" if all_match else "variant_mismatch",
+        "variants_passed": passed_count,
+        "variants_total": total,
+        "variants": variant_entries,
+    }
+
+
 def _build_correctness_entry(
     *,
     target: str,
     method: str,
     age_key: str,
+    variant: str,
     res: RpcCallResult,
     output_dir: Path,
     ref_correctness: dict[str, Any],
@@ -373,15 +440,18 @@ def _build_correctness_entry(
         }
         if byte_len <= INLINE_PAYLOAD_MAX_BYTES:
             entry["canonical_result"] = normalized
-        else:
-            rel_path = f"payloads/{method}_{age_key}.json.gz"
+        elif byte_len <= MAX_GZIP_PAYLOAD_BYTES:
+            suffix = "" if variant == "default" else f"_{variant}"
+            rel_path = f"payloads/{method}_{age_key}{suffix}.json.gz"
             save_gzipped_payload(output_dir / rel_path, normalized)
             entry["payload_file"] = rel_path
+        else:
+            entry["payload_omitted"] = "exceeds_max_gzip_payload_bytes"
         return entry
 
     # Candidate target
-    ref_entry = ref_correctness.get(method, {}).get(age_key)
-    eth_get_logs_ref = ref_correctness.get("eth_getLogs", {}).get(age_key)
+    ref_entry = _lookup_ref_variant(ref_correctness, method, age_key, variant)
+    eth_get_logs_ref = _lookup_ref_variant(ref_correctness, "eth_getLogs", age_key, variant)
     comparison = _compare_against_reference(
         method=method,
         age_key=age_key,
@@ -402,33 +472,55 @@ async def _run_perf_bucket(
     pool: list[dict[str, Any]],
     samples: int,
 ) -> dict[str, Any]:
+    variants = get_method_variants(method)
     latencies_ms: list[float] = []
     error_categories: list[str] = []
-    hashes_by_pool_idx: dict[int, set[str]] = {}
+    lat_by_variant: dict[str, list[float]] = {v: [] for v in variants}
+    err_by_variant: dict[str, list[str]] = {v: [] for v in variants}
+    hashes_by_query: dict[tuple[int, str], set[str]] = {}
+    seen_queries: set[tuple[int, str]] = set()
 
     async def _one(idx: int) -> None:
-        pool_idx = idx % len(pool)
+        variant = variants[idx % len(variants)]
+        pool_idx = (idx // len(variants)) % len(pool)
         sample = pool[pool_idx]
+        query_key = (pool_idx, variant)
+        seen_queries.add(query_key)
         async with sem:
-            res = await _invoke_method(client, method, sample)
+            res = await _invoke_method(client, method, sample, variant=variant)
         if res.ok:
-            latencies_ms.append(round(res.latency_ms, 2))
+            lat = round(res.latency_ms, 2)
+            latencies_ms.append(lat)
+            lat_by_variant[variant].append(lat)
             digest, _ = canonical_sha256(method, res.result)
-            hashes_by_pool_idx.setdefault(pool_idx, set()).add(digest)
+            hashes_by_query.setdefault(query_key, set()).add(digest)
         else:
-            error_categories.append(res.error_category or "unknown_error")
+            cat = res.error_category or "unknown_error"
+            error_categories.append(cat)
+            err_by_variant[variant].append(cat)
 
     tasks = [asyncio.create_task(_one(i)) for i in range(samples)]
     await asyncio.gather(*tasks)
 
     stats = summarize_latencies(latencies_ms, error_categories)
-    # Detect mid-run non-determinism across repeated calls to the same pinned fixture
-    inconsistent_pool_indices = [
-        idx for idx, digests in sorted(hashes_by_pool_idx.items()) if len(digests) > 1
+    # Detect mid-run non-determinism across repeated calls to the same (block, variant) query
+    inconsistent_queries = [
+        f"pool[{p_idx}]:{var}"
+        for (p_idx, var), digests in sorted(hashes_by_query.items())
+        if len(digests) > 1
     ]
-    stats["consistent_responses"] = len(inconsistent_pool_indices) == 0
-    if inconsistent_pool_indices:
-        stats["inconsistent_pool_indices"] = inconsistent_pool_indices
+    stats["consistent_responses"] = len(inconsistent_queries) == 0
+    if inconsistent_queries:
+        stats["inconsistent_queries"] = inconsistent_queries
+    stats["unique_queries"] = len(seen_queries)
+    stats["variants"] = list(variants)
+    stats["by_variant"] = {
+        v: {
+            **summarize_latencies(lat_by_variant[v], err_by_variant[v]),
+            "latencies_ms": lat_by_variant[v],
+        }
+        for v in variants
+    }
     stats["latencies_ms"] = latencies_ms
     return stats
 
@@ -444,25 +536,39 @@ def _save_perf_snapshot(
     buckets: dict[str, dict[str, Any]],
 ) -> None:
     by_method: dict[str, Any] = {}
+    by_method_variant: dict[str, dict[str, Any]] = {}
     for method, age_map in buckets.items():
         all_lat: list[float] = []
         all_errs: list[str] = []
+        var_lat: dict[str, list[float]] = {}
+        var_errs: dict[str, list[str]] = {}
         for b in age_map.values():
             all_lat.extend(b.get("latencies_ms", []))
             for cat, count in b.get("error_breakdown", {}).items():
                 all_errs.extend([cat] * count)
+            for var, vstats in b.get("by_variant", {}).items():
+                var_lat.setdefault(var, []).extend(vstats.get("latencies_ms", []))
+                var_errs.setdefault(var, [])
+                for cat, count in vstats.get("error_breakdown", {}).items():
+                    var_errs[var].extend([cat] * count)
         by_method[method] = summarize_latencies(all_lat, all_errs)
+        if var_lat:
+            by_method_variant[method] = {
+                var: summarize_latencies(var_lat[var], var_errs.get(var, []))
+                for var in var_lat
+            }
 
     _atomic_write_json(
         perf_path,
         {
-            "schema_version": 1,
+            "schema_version": 2,
             "target": target,
             "fixture_sha256": fixture_sha,
             "samples_per_bucket": samples,
             "max_rps": max_rps,
             "concurrency": concurrency,
             "by_method": by_method,
+            "by_method_variant": by_method_variant,
             "buckets": buckets,
         },
     )
