@@ -9,8 +9,8 @@ test:
     uv run pytest -v
 
 # Discover deterministic historical fixtures at 30d, 90d, 180d, 400d using REFERENCE
-discover pool="5":
-    uv run rpc-perf discover --pool-size {{pool}}
+discover pool="100" xen_ratio="0.5" rps="5":
+    uv run rpc-perf discover --pool-size {{pool}} --xen-ratio {{xen_ratio}} --rps {{rps}}
 
 # Capture REFERENCE correctness + perf baseline (defaults: 1000 samples/bucket, max 5 req/s)
 reference samples="1000" rps="5" concurrency="5":

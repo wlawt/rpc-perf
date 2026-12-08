@@ -23,6 +23,30 @@ BASE_USDC_ADDRESS = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
 ERC20_TOTAL_SUPPLY_DATA = "0x18160ddd"
 # FiatTokenProxy (ZeppelinOS) implementation storage slot (always non-zero on Base USDC)
 USDC_IMPL_SLOT = "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3"
+# Canonical Multicall3 on Base mainnet (deployed at genesis / early 2023)
+BASE_MULTICALL3_ADDRESS = "0xcA11bde05977b3631167028862bE2a173976CA11"
+BASE_WETH_ADDRESS = "0x4200000000000000000000000000000000000006"
+BASE_UNISWAP_V3_QUOTER_V2 = "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+UNISWAP_V3_QUOTE_EXACT_INPUT_SINGLE_SELECTOR = "0xc6a5026a"
+MULTICALL3_GET_ETH_BALANCE_SELECTOR = "0x4d2301cc"
+MULTICALL3_GET_BLOCK_NUMBER_DATA = "0x42cbb15c"
+XEN_GLOBAL_RANK_DATA = "0xc5226d35"
+# Standard ERC-20 event topics & call selectors
+ERC20_TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+ERC20_APPROVAL_TOPIC = "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+ERC20_DECIMALS_DATA = "0x313ce567"
+ERC20_SYMBOL_DATA = "0x95d89b41"
+ERC20_BALANCE_OF_SELECTOR = "0x70a08231"
+MULTICALL3_AGGREGATE3_SELECTOR = "0x82ad56cb"
+DEFAULT_POOL_SIZE = 100
+DEFAULT_POOL_STRIDE = 17
+# Base mainnet XEN Crypto (cbXEN) and XENFT contracts for heavy-block discovery
+BASE_XEN_ADDRESSES: tuple[str, ...] = (
+    "0xffcbf84650ce02dafe96926b37a0ac5e34932fa5",
+    "0x379002701bf6f2862e3dfdd1f96d3c5e1bf450b6",
+)
+DEFAULT_XEN_RATIO = 0.5
+DEFAULT_XEN_SCAN_RADIUS = 50000
 
 ALL_METHODS: tuple[str, ...] = (
     "eth_feeHistory",
@@ -51,6 +75,8 @@ ALL_METHODS: tuple[str, ...] = (
 HEAVY_METHODS: frozenset[str] = frozenset(
     {
         "eth_getBlockReceipts",
+        "eth_getLogs",
+        "eth_getFilterLogs",
         "debug_traceTransaction",
         "debug_traceBlockByNumber",
         "trace_block",
@@ -65,6 +91,8 @@ DEFAULT_HEAVY_TIMEOUT_S = 60.0
 
 # Inline payloads <= 32 KiB in correctness.json; larger payloads are gzipped in payloads/
 INLINE_PAYLOAD_MAX_BYTES = 32 * 1024
+# Cap gzipped golden payloads at 4 MiB raw JSON to keep git lean; larger payloads compare by SHA-256
+MAX_GZIP_PAYLOAD_BYTES = 4 * 1024 * 1024
 
 _URL_RE = re.compile(r"https?://[^\s'\"<>]+", re.IGNORECASE)
 

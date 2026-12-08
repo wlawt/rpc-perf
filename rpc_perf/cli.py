@@ -18,6 +18,8 @@ from rpc_perf.config import (
     DEFAULT_FIXTURES_PATH,
     DEFAULT_HEAVY_TIMEOUT_S,
     DEFAULT_MAX_RPS,
+    DEFAULT_POOL_SIZE,
+    DEFAULT_XEN_RATIO,
     DEFAULT_REFERENCE_DIR,
     DEFAULT_RUNS_DIR,
     DEFAULT_SAMPLES,
@@ -45,6 +47,7 @@ def _cmd_discover(args: argparse.Namespace) -> int:
             reference_url=url,
             output_path=Path(args.output),
             pool_size=args.pool_size,
+            xen_ratio=args.xen_ratio,
             max_rps=args.rps,
         )
     )
@@ -248,7 +251,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_disc = sub.add_parser("discover", help="Discover pinned 30d/90d/180d/400d fixtures via REFERENCE.")
     p_disc.add_argument("--output", default=str(DEFAULT_FIXTURES_PATH))
-    p_disc.add_argument("--pool-size", type=int, default=5)
+    p_disc.add_argument("--pool-size", type=int, default=DEFAULT_POOL_SIZE)
+    p_disc.add_argument(
+        "--xen-ratio",
+        type=float,
+        default=DEFAULT_XEN_RATIO,
+        help="Fraction of XEN-heavy blocks per age bucket (0.0-1.0, default: 0.5)",
+    )
     p_disc.add_argument("--rps", type=float, default=DEFAULT_MAX_RPS)
     p_disc.set_defaults(func=_cmd_discover)
 

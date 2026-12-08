@@ -2,7 +2,7 @@
   "schema_version": 1,
   "target": "reference",
   "label": "reference",
-  "fixture_sha256": "707cc8626e603860f1ce1b5b126c53b5cf54afaae31302f9ea31a21ed74e8f28",
+  "fixture_sha256": "49a72405cdeca3a1ff8dde8ab5bc8dd10cb5a08cd8ecec77091ee2216407311f",
   "methods": [
     "eth_feeHistory",
     "eth_getBlockByHash",
@@ -32,13 +32,13 @@
     "180d",
     "400d"
   ],
-  "samples_per_bucket": 5,
+  "samples_per_bucket": 12,
   "max_rps": 5.0,
   "concurrency": 5,
   "http_version": "HTTP/1.1",
   "correctness_only": false,
-  "started_at_utc": "2026-12-07T16:08:07Z",
-  "started_at_est": "2026-12-07T11:08:07-05:00",
-  "finished_at_utc": "2026-12-07T16:10:09Z",
-  "finished_at_est": "2026-12-07T11:10:09-05:00"
+  "started_at_utc": "2026-12-08T15:09:21Z",
+  "started_at_est": "2026-12-08T10:09:21-05:00",
+  "finished_at_utc": "2026-12-08T15:15:15Z",
+  "finished_at_est": "2026-12-08T10:15:15-05:00"
 }

@@ -6,14 +6,14 @@ Designed as a reproducible, auditable eval loop so engineers and coding agents c
 
 ## Covered Read RPCs (21)
 
-- **Blocks & Fees**: `eth_feeHistory`, `eth_getBlockByHash`, `eth_getBlockByNumber`, `eth_getBlockReceipts`, `eth_getBlockTransactionCountByHash`, `eth_getBlockTransactionCountByNumber`
-- **State**: `eth_getBalance`, `eth_getStorageAt`, `eth_getTransactionCount`, `eth_getCode`
-- **Execution**: `eth_call`, `eth_simulateV1`
-- **Transactions & Receipts**: `eth_getTransactionByHash`, `eth_getTransactionByBlockHashAndIndex`, `eth_getTransactionByBlockNumberAndIndex`, `eth_getTransactionReceipt`
-- **Logs & Filters**: `eth_getLogs`, `eth_getFilterLogs`
-- **Tracing**: `debug_traceTransaction` (`callTracer`), `debug_traceBlockByNumber` (`callTracer`), `trace_block`
+- **Blocks & Fees**: `eth_feeHistory` (`5`/`50`/`256`/`1024` blocks), `eth_getBlockByHash` (`fullTransactions=false/true`), `eth_getBlockByNumber` (`fullTransactions=false/true`), `eth_getBlockReceipts`, `eth_getBlockTransactionCountByHash`, `eth_getBlockTransactionCountByNumber`
+- **State**: `eth_getBalance` (`sender`/`alt_sender`/`contract`), `eth_getStorageAt` (`usdc_impl`/`block_contract_slot0`/`usdc_slot0`), `eth_getTransactionCount` (`sender`/`alt_sender`/`contract`), `eth_getCode` (`usdc_proxy`/`block_contract`/`multicall3`)
+- **Execution**: `eth_call` (`usdc_total_supply`/`usdc_balance_of`/`multicall3_batch_20`/`uniswap_v3_quote_10eth`/`uniswap_v3_quote_500eth`/`state_override_quote`), `eth_simulateV1` (`single_block_1call`/`single_block_3calls`/`multi_block_3blocks`)
+- **Transactions & Receipts**: `eth_getTransactionByHash`, `eth_getTransactionByBlockHashAndIndex`, `eth_getTransactionByBlockNumberAndIndex`, `eth_getTransactionReceipt` (each cycling `default_tx`, `high_gas_tx`, `low_gas_tx`)
+- **Logs & Filters**: `eth_getLogs` and `eth_getFilterLogs` (6 variants: `range_1_addr`, `range_10_addr`, `range_25_addr_topic`, `range_20_usdc_transfer`, `range_200_usdc_approval`, `range_5_unfiltered`)
+- **Tracing**: `debug_traceTransaction` (`callTracer_low_gas`/`callTracer_high_gas`/`callTracer_top_only`/`prestateTracer`), `debug_traceBlockByNumber` (`callTracer`/`callTracer_top_only`/`prestateTracer`), `trace_block`
 
-Each RPC is tested across 4 pinned historical ages in `fixtures/base_mainnet.json`: **30d**, **90d**, **180d**, and **400d** (with a deterministic 5-block pool per age to reduce single-key cache distortion during perf runs).
+Each RPC is tested across 4 pinned historical ages in `fixtures/base_mainnet.json`: **30d**, **90d**, **180d**, and **400d**. Each age bucket uses a **100-block pool spread across ±50,000 blocks** (~28h window), mixing **XEN-heavy blocks** (`cbXEN`/`XENFT` high-gas batch-mint blocks) **with deterministic pseudo-random blocks** (`--xen-ratio 0.5`). Perf runs deterministically shuffle `(block, query_variant)` pairs (up to 600 unique queries per bucket) to minimize OS page-cache, read-ahead, and RPC LRU warming.
 
 ## Quick Start
 
@@ -69,15 +69,15 @@ tests/                      # Unit tests (stats, correctness, compare, safety)
 
 `REFERENCE` only needs to be run once; its results are stored in `baselines/reference/` and summarized in [`baselines/reference/REPORT.md`](baselines/reference/REPORT.md).
 
-- The initial committed baseline includes **all 84 correctness golden snapshots** (21 RPCs × 4 ages) plus a provisional 5-sample/bucket perf snapshot.
+- The committed `REFERENCE` HTTP baseline includes **all per-variant correctness golden snapshots** (21 RPCs × 4 ages × all variants) plus an initial varied perf snapshot summarized in [`baselines/reference/REPORT.md`](baselines/reference/REPORT.md).
 - To capture the full 1,000-sample/bucket perf baseline (at max 5 req/s, crash-safe and resumable):
   ```bash
   just reference samples=1000 rps=5 concurrency=5
   ```
 - To inspect or reproduce any individual `(method, age)` call with `curl` or `cast`:
   ```bash
-  ./scripts/curl_examples.sh candidate eth_call 90d
-  ./scripts/cast_examples.sh candidate eth_getLogs 180d
+  ./scripts/curl_examples.sh candidate eth_call 90d uniswap_v3_quote_500eth
+  ./scripts/cast_examples.sh candidate eth_getLogs 180d range_200_usdc_approval
   ```
 
 ## Agent Eval Loop
